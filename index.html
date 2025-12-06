@@ -2,21 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grow My Business Game – SearchConverts</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     :root {
-      --sc-bg-gradient-start: #020617;
-      --sc-bg-gradient-end: #111827;
-      --sc-accent: #22c55e;
-      --sc-accent-soft: #bbf7d0;
-      --sc-red: #ef4444;
-      --sc-blue: #2563eb;
-      --sc-card-bg: #0b1120;
-      --sc-card-soft-bg: #020617;
-      --sc-text-main: #e5e7eb;
-      --sc-text-muted: #94a3b8;
-      --sc-border-subtle: #1f2937;
+      --bg-gradient: radial-gradient(circle at top left, #ff9a9e, #fad0c4 20%, #fbc2eb 40%, #a18cd1 60%, #5ee7df 80%, #b2fefa);
+      --card-bg-dark: rgba(9, 10, 28, 0.92);
+      --card-bg-soft: rgba(255, 255, 255, 0.96);
+      --accent-pink: #f973d1;
+      --accent-blue: #38bdf8;
+      --accent-yellow: #facc15;
+      --accent-green: #22c55e;
+      --accent-red: #fb7185;
+      --text-light: #f9fafb;
+      --text-muted: #cbd5f5;
+      --radius-lg: 18px;
+      --shadow-soft: 0 14px 40px rgba(15, 23, 42, 0.45);
+      --shadow-light: 0 8px 24px rgba(15, 23, 42, 0.2);
+      --speed-normal: 140;
     }
 
     * {
@@ -25,418 +28,394 @@
 
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #1f2937 0, #020617 40%, #000000 100%);
-      color: var(--sc-text-main);
-      line-height: 1.6;
-      font-size: 16px;
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-light);
     }
 
     .sc-page-wrap {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 32px 16px 48px;
-    }
-
-    h1, h2, h3 {
-      margin: 0 0 8px;
-      line-height: 1.2;
-    }
-
-    h1 {
-      font-size: 2.1rem;
-    }
-
-    h2 {
-      font-size: 1.6rem;
-    }
-
-    h3 {
-      font-size: 1.25rem;
-    }
-
-    p {
-      margin: 0 0 10px;
-      font-size: 1rem;
-      color: var(--sc-text-muted);
-    }
-
-    a {
-      color: var(--sc-blue);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
+      padding: 24px 16px 48px;
     }
 
     /* HERO */
-
     .sc-hero {
-      text-align: center;
-      margin-bottom: 32px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 64, 175, 0.96));
+      border-radius: 24px;
+      padding: 24px 20px 20px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .sc-hero-tagline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(15,23,42,0.8);
-      border: 1px solid #1f2937;
-      font-size: 0.85rem;
-      color: var(--sc-text-muted);
-      margin-bottom: 12px;
+    .sc-hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.4), transparent 60%);
+      top: -120px;
+      right: -60px;
+      filter: blur(2px);
+      pointer-events: none;
     }
 
-    .sc-hero-lede {
-      max-width: 720px;
-      margin: 8px auto 12px;
+    .sc-hero h1 {
+      font-size: 2.1rem;
+      margin: 0 0 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .sc-hero p {
+      font-size: 1rem;
+      max-width: 640px;
+      color: var(--text-muted);
+      margin: 4px 0;
     }
 
     .sc-hero-sub {
-      max-width: 700px;
-      margin: 0 auto 16px;
       font-weight: 500;
-      color: #f9fafb;
+      color: #e5e7eb;
+      margin-top: 8px;
     }
 
     .sc-hero-cta {
-      margin-top: 12px;
+      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 10px;
+      align-items: center;
+    }
+
+    .sc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
     .sc-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 16px;
+      padding: 9px 16px;
       border-radius: 999px;
-      border: 1px solid transparent;
+      border: none;
       cursor: pointer;
       font-size: 0.95rem;
       font-weight: 500;
       text-decoration: none;
-      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
       white-space: nowrap;
     }
 
     .sc-btn-primary {
       background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #022c22;
-      box-shadow: 0 10px 30px rgba(34,197,94,0.35);
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.6);
     }
 
     .sc-btn-primary:hover {
+      background: linear-gradient(135deg, #16a34a, #15803d);
       transform: translateY(-1px);
-      box-shadow: 0 18px 40px rgba(34,197,94,0.45);
     }
 
     .sc-btn-ghost {
-      background: rgba(15,23,42,0.9);
-      border-color: #334155;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.6);
       color: #e5e7eb;
     }
 
     .sc-btn-ghost:hover {
-      background: rgba(15,23,42,1);
+      background: rgba(15, 23, 42, 0.9);
+      transform: translateY(-1px);
     }
 
     .sc-btn-pill {
       border-radius: 999px;
-      background: rgba(15,23,42,0.9);
-      color: #e5e7eb;
-      border-color: #334155;
-      padding-inline: 12px;
-      font-size: 0.9rem;
     }
 
+    /* LAYOUT AROUND GAME */
     .sc-section {
-      margin-bottom: 28px;
+      margin-top: 26px;
     }
 
-    .sc-grid-three {
+    .sc-section h2 {
+      font-size: 1.5rem;
+      margin: 0 0 8px;
+      color: #0f172a;
+    }
+
+    .sc-section p {
+      margin: 6px 0;
+      font-size: 0.98rem;
+      color: #1f2933;
+    }
+
+    .sc-section-dark h2,
+    .sc-section-dark p,
+    .sc-section-dark li {
+      color: var(--text-light);
+    }
+
+    .sc-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 14px;
+      gap: 16px;
+    }
+
+    @media (min-width: 880px) {
+      .sc-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .sc-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .sc-card {
-      background: rgba(15,23,42,0.95);
-      border-radius: 18px;
-      border: 1px solid var(--sc-border-subtle);
-      padding: 14px 16px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.4);
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 16px;
+      box-shadow: var(--shadow-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sc-card-dark {
+      background: var(--card-bg-dark);
+      color: var(--text-light);
     }
 
     .sc-card-soft {
-      background: rgba(15,23,42,0.85);
-    }
-
-    .sc-card-neon {
-      border-color: #22c55e;
-      box-shadow:
-        0 0 0 1px rgba(34,197,94,0.3),
-        0 20px 50px rgba(34,197,94,0.3);
+      background: var(--card-bg-soft);
     }
 
     .sc-card h3 {
-      margin-bottom: 6px;
+      margin: 0 0 6px;
+      font-size: 1.05rem;
     }
 
-    .sc-card ul {
+    .sc-card p {
+      font-size: 0.92rem;
       margin: 4px 0 0;
-      padding-left: 18px;
-      font-size: 0.95rem;
-      color: var(--sc-text-muted);
     }
 
-    .sc-bullets {
-      margin: 6px 0 0;
-      padding-left: 18px;
-      font-size: 0.95rem;
-      color: var(--sc-text-muted);
+    .sc-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      font-size: 0.9rem;
     }
 
-    .sc-badges-row {
+    .sc-list li {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .sc-badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(15,23,42,0.95);
-      border: 1px solid #1f2937;
-      font-size: 0.8rem;
-      color: var(--sc-text-muted);
-    }
-
-    /* GAME LAYOUT */
-
-    .sc-game-section {
-      margin-top: 8px;
-    }
-
-    .sc-game-shell-wrap {
-      margin-top: 10px;
-      display: grid;
-      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
-      gap: 18px;
       align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 6px;
+      color: inherit;
     }
 
-    @media (max-width: 880px) {
-      .sc-game-shell-wrap {
-        grid-template-columns: minmax(0, 1fr);
+    .sc-list li span:first-child {
+      font-size: 1.1rem;
+    }
+
+    /* GAME AREA */
+
+    .sc-game-wrap {
+      margin-top: 26px;
+      background: rgba(15, 23, 42, 0.92);
+      border-radius: 24px;
+      padding: 18px 14px 18px;
+      box-shadow: var(--shadow-soft);
+      color: var(--text-light);
+    }
+
+    .sc-game-layout {
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (min-width: 960px) {
+      .sc-game-layout {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: flex-start;
       }
     }
 
     .sc-game-shell {
-      background: radial-gradient(circle at top, #020617 0, #000 60%);
+      background: radial-gradient(circle at top, rgba(248, 250, 252, 0.03), transparent 55%);
       border-radius: 24px;
-      border: 1px solid rgba(148,163,184,0.45);
-      box-shadow:
-        0 0 0 1px rgba(15,23,42,0.85),
-        0 30px 80px rgba(0,0,0,0.9);
-      padding: 16px 16px 18px;
+      padding: 12px 12px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
       position: relative;
       overflow: hidden;
     }
 
     .sc-game-shell::before {
+      /* little “antenna bubble” up top */
       content: "";
       position: absolute;
-      inset: -40%;
-      background: radial-gradient(circle at top, rgba(34,197,94,0.08) 0, transparent 55%);
-      opacity: 0.9;
-      pointer-events: none;
-    }
-
-    .sc-game-shell-inner {
-      position: relative;
-      z-index: 1;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #22d3ee, #6366f1);
+      box-shadow: 0 10px 22px rgba(59, 130, 246, 0.7);
     }
 
     .sc-game-topbar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-      padding: 6px 10px;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
       border-radius: 999px;
-      background: rgba(15,23,42,0.95);
-      border: 1px solid rgba(148,163,184,0.4);
+      background: radial-gradient(circle at left, #22c55e55, #020617dd);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      margin-bottom: 10px;
     }
 
     .sc-game-logo {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 30% 20%, #22c55e 0, #16a34a 40%, #14532d 100%);
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, #f973d1, #6366f1);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
       font-weight: 700;
-      color: #022c22;
-      box-shadow: 0 10px 25px rgba(34,197,94,0.5);
-      flex-shrink: 0;
+      font-size: 0.95rem;
+      color: #0f172a;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.7);
     }
 
     .sc-game-status {
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 0.85rem;
-      color: var(--sc-text-muted);
+      font-size: 0.82rem;
+      align-items: center;
+      color: var(--text-muted);
+      justify-content: flex-end;
     }
 
     .sc-game-status strong {
-      color: #f9fafb;
-      font-weight: 600;
+      color: #fefce8;
     }
 
-    .sc-timer-wrap {
+    .sc-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(127,29,29,0.85);
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.7);
       color: #fecaca;
-      border: 1px solid rgba(248,113,113,0.8);
     }
 
-    .sc-health-bar-wrap {
-      flex: 1;
-      min-width: 140px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .sc-health-label {
-      font-size: 0.8rem;
-      color: #fecaca;
-      white-space: nowrap;
-    }
-
-    .sc-health-track {
-      flex: 1;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(30,64,175,0.8);
-      overflow: hidden;
-      box-shadow: inset 0 0 5px rgba(0,0,0,0.7);
-    }
-
-    .sc-health-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #ef4444, #22c55e);
-      transition: width 0.25s ease-out;
-    }
-
-    .sc-game-screen-wrap {
-      background: radial-gradient(circle at top, #020617 0, #000000 90%);
+    .sc-screen-wrap {
+      background: radial-gradient(circle at top, #020617, #020617);
       border-radius: 20px;
-      border: 1px solid rgba(148,163,184,0.4);
-      padding: 12px;
-      box-shadow: inset 0 0 40px rgba(0,0,0,0.6);
-      margin-bottom: 12px;
-    }
-
-    .sc-game-screen {
+      padding: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
       position: relative;
-      max-width: 460px;
-      margin: 0 auto;
-      border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(148,163,184,0.3);
-      box-shadow:
-        0 0 0 1px rgba(15,23,42,0.6),
-        0 25px 50px rgba(0,0,0,0.9);
-      background: #020617;
     }
 
-    canvas#scSnakeCanvas {
+    #scSnakeCanvas {
       display: block;
       width: 100%;
+      max-width: 420px;
       height: auto;
-      image-rendering: pixelated;
+      margin: 0 auto;
       background: #020617;
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.68);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
     }
 
     .sc-speech-bubble {
       position: absolute;
-      left: 10px;
-      top: 10px;
-      max-width: 70%;
-      background: rgba(15,23,42,0.96);
-      border-radius: 14px;
-      border: 1px solid rgba(148,163,184,0.7);
-      padding: 6px 9px;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(15, 23, 42, 0.94);
+      border-radius: 999px;
+      padding: 6px 12px;
       font-size: 0.8rem;
-      color: #e5e7eb;
-      box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+      color: var(--text-light);
+      border: 1px solid rgba(148, 163, 184, 0.7);
       opacity: 0;
-      transform: translateY(-6px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
       pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 80%;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sc-speech-bubble.sc-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     .sc-speech-bubble::after {
       content: "";
       position: absolute;
-      left: 14px;
       bottom: -6px;
-      width: 10px;
-      height: 10px;
-      background: rgba(15,23,42,0.96);
-      border-left: 1px solid rgba(148,163,184,0.7);
-      border-bottom: 1px solid rgba(148,163,184,0.7);
-      transform: rotate(45deg);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      background: inherit;
+      border-radius: 2px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.7);
+      border-right: 1px solid rgba(148, 163, 184, 0.7);
+      transform-origin: center;
+      transform: translateX(-50%) rotate(45deg);
     }
 
-    .sc-speech-bubble.sc-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .sc-game-controls-panel {
-      margin-top: 8px;
-      background: rgba(15,23,42,0.96);
-      border-radius: 18px;
-      border: 1px solid rgba(148,163,184,0.35);
-      padding: 10px 12px 12px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.75);
+    /* Controls panel */
+    .sc-controls-panel {
+      margin-top: 12px;
+      border-radius: 20px;
+      background: radial-gradient(circle at top, #020617, #020617f0);
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      padding: 10px 10px 14px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.8);
     }
 
     .sc-control-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 14px;
+      gap: 10px;
       align-items: center;
-      margin-bottom: 10px;
+      justify-content: space-between;
+      margin-bottom: 8px;
     }
 
     .sc-control-group {
-      min-width: 140px;
-      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 120px;
     }
 
     .sc-control-group label {
-      display: block;
       font-size: 0.8rem;
-      color: var(--sc-text-muted);
-      margin-bottom: 3px;
+      color: var(--text-muted);
     }
 
     .sc-mode-toggle {
@@ -446,72 +425,69 @@
     }
 
     .sc-toggle-btn {
-      padding: 4px 10px;
+      padding: 6px 10px;
       border-radius: 999px;
-      border: 1px solid #1f2937;
-      background: #020617;
-      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
       font-size: 0.8rem;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
-    }
-
-    .sc-toggle-btn:hover {
-      background: #020617;
-      transform: translateY(-1px);
+      transition: background 0.15s ease, color 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
     }
 
     .sc-toggle-btn.sc-toggle-active {
-      background: #22c55e;
-      border-color: #22c55e;
+      background: linear-gradient(135deg, #22c55e, #4ade80);
       color: #022c22;
-      box-shadow: 0 10px 20px rgba(34,197,94,0.4);
+      border-color: transparent;
+      box-shadow: 0 10px 22px rgba(34, 197, 94, 0.6);
+      transform: translateY(-1px);
     }
 
     .sc-select {
-      width: 100%;
       padding: 6px 10px;
       border-radius: 999px;
-      border: 1px solid #1f2937;
-      background: #020617;
-      color: #e5e7eb;
-      font-size: 0.85rem;
-    }
-
-    .sc-control-row-bottom {
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-light);
+      font-size: 0.8rem;
     }
 
     .sc-transport {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
+      align-items: center;
     }
 
     .sc-transport .sc-btn {
-      font-size: 0.9rem;
-      padding-inline: 14px;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 999px;
     }
 
     .sc-btn-secondary {
-      background: #0f172a;
-      border-color: #1e293b;
-      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-light);
+      border: 1px solid rgba(148, 163, 184, 0.7);
     }
 
     .sc-btn-secondary:hover {
-      background: #020617;
+      background: rgba(15, 23, 42, 1);
+      transform: translateY(-1px);
     }
 
-    .sc-btn-ghost-small {
-      font-size: 0.85rem;
-      padding-inline: 10px;
+    .sc-btn-ghost-dark {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+    }
+
+    .sc-btn-ghost-dark:hover {
+      background: rgba(15, 23, 42, 0.8);
     }
 
     .sc-dpad-wrap {
-      margin-left: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -520,476 +496,421 @@
 
     .sc-dpad {
       position: relative;
-      width: 80px;
-      height: 80px;
-      border-radius: 18px;
-      background: radial-gradient(circle at top, #020617 0, #000 85%);
-      border: 1px solid rgba(148,163,184,0.6);
-      box-shadow: inset 0 0 20px rgba(0,0,0,0.9);
-      display: grid;
-      grid-template-areas:
-        ". up ."
-        "left . right"
-        ". down .";
-      place-items: center;
-      transform-origin: center;
-    }
-
-    .sc-dpad[data-size="sm"] {
-      transform: scale(0.8);
-    }
-
-    .sc-dpad[data-size="md"] {
-      transform: scale(1);
-    }
-
-    .sc-dpad[data-size="lg"] {
-      transform: scale(1.2);
-    }
-
-    .sc-dpad[data-size="xl"] {
-      transform: scale(1.45);
+      width: 120px;
+      height: 120px;
+      border-radius: 32px;
+      background: radial-gradient(circle at top, #1f2937, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .sc-dir-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      border: 1px solid #1f2937;
-      background: #020617;
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      background: rgba(15, 23, 42, 0.9);
       color: #e5e7eb;
       cursor: pointer;
-      font-size: 0.85rem;
-      display: inline-flex;
+      font-size: 1.1rem;
+      display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.7);
-      transition: background 0.08s ease, transform 0.06s ease, box-shadow 0.08s ease;
+      transition: background 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease;
     }
 
     .sc-dir-btn:hover {
-      background: #020617;
-      transform: translateY(-1px);
+      background: rgba(15, 23, 42, 1);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.9);
     }
 
     .sc-dir-btn:active {
       transform: translateY(1px);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.8);
+      box-shadow: none;
     }
 
-    .sc-dpad-up { grid-area: up; }
-    .sc-dpad-down { grid-area: down; }
-    .sc-dpad-left { grid-area: left; }
-    .sc-dpad-right { grid-area: right; }
+    .sc-dpad-up { top: 8px; left: 50%; transform: translateX(-50%); }
+    .sc-dpad-down { bottom: 8px; left: 50%; transform: translateX(-50%); }
+    .sc-dpad-left { left: 8px; top: 50%; transform: translateY(-50%); }
+    .sc-dpad-right { right: 8px; top: 50%; transform: translateY(-50%); }
 
     .sc-dpad-hint {
-      font-size: 0.75rem;
-      color: var(--sc-text-muted);
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
-    @media (max-width: 700px) {
-      .sc-control-row-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .sc-dpad-wrap {
-        margin-left: 0;
-      }
-    }
-
-    /* GROWTH PANEL */
-
+    /* Growth side panel */
     .sc-growth-panel {
-      background: radial-gradient(circle at top, rgba(34,197,94,0.11) 0, rgba(15,23,42,0.95) 60%);
-      border-radius: 20px;
-      padding: 16px 16px 18px;
-      border: 1px solid rgba(148,163,184,0.45);
-      box-shadow:
-        0 0 0 1px rgba(15,23,42,0.7),
-        0 25px 60px rgba(0,0,0,0.9);
+      border-radius: 22px;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.97));
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      padding: 14px 14px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .sc-growth-panel h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: #e5e7eb;
     }
 
     .sc-growth-main {
       display: flex;
-      gap: 10px;
       align-items: center;
+      gap: 10px;
       margin-bottom: 8px;
     }
 
     .sc-business-icon {
-      font-size: 2.3rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top, #facc15, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 10px 20px rgba(248, 250, 252, 0.2);
     }
 
     .sc-business-stage {
+      font-size: 0.95rem;
       font-weight: 600;
-      font-size: 1rem;
-      margin-bottom: 2px;
       color: #f9fafb;
     }
 
     .sc-business-desc {
-      font-size: 0.9rem;
-      color: var(--sc-text-muted);
+      font-size: 0.85rem;
+      color: var(--text-muted);
     }
 
     .sc-growth-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
+      justify-content: space-between;
+      gap: 8px;
       margin-top: 6px;
-      color: var(--sc-text-muted);
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
 
     .sc-customers {
       font-size: 1.1rem;
     }
 
-    .sc-growth-note {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: var(--sc-text-muted);
+    .sc-progress-wrapper {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      overflow: hidden;
     }
 
-    /* HUMOR / MONEY SECTION */
+    .sc-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f97316, #facc15, #22c55e);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.75);
+      transition: width 0.25s ease-out;
+    }
 
+    .sc-growth-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .sc-sim-note {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #e5e7eb;
+      text-align: center;
+    }
+
+    /* End overlay */
+    .sc-end-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .sc-end-overlay.sc-show {
+      display: flex;
+    }
+
+    .sc-end-card {
+      background: #020617;
+      border-radius: 20px;
+      padding: 18px 20px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      max-width: 420px;
+      margin: 0 16px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      color: #e5e7eb;
+    }
+
+    .sc-end-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+      color: #f9fafb;
+    }
+
+    .sc-end-card p {
+      margin: 6px 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Humor / “bag” section */
     .sc-two-col {
       display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
       gap: 16px;
     }
 
-    @media (max-width: 880px) {
+    @media (min-width: 880px) {
       .sc-two-col {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 3fr 2fr;
       }
     }
 
     .sc-card-money {
-      background: radial-gradient(circle at top, rgba(34,197,94,0.14) 0, rgba(15,23,42,0.96) 60%);
-      border-color: rgba(34,197,94,0.7);
-      box-shadow:
-        0 0 0 1px rgba(34,197,94,0.5),
-        0 25px 60px rgba(0,0,0,0.9);
+      position: relative;
+      overflow: hidden;
     }
 
     .sc-money-bubble {
+      background: #0f172a;
+      color: #fef3c7;
+      padding: 10px 12px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(15,23,42,0.9);
-      border: 1px solid rgba(148,163,184,0.5);
-      font-size: 0.85rem;
-      margin-bottom: 10px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.75);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.8);
     }
 
-    .sc-btn-full {
-      width: 100%;
-      justify-content: center;
-      margin-top: 10px;
+    .sc-money-bubble span {
+      font-size: 1.2rem;
+    }
+
+    .sc-floating-bag {
+      position: absolute;
+      right: -20px;
+      bottom: -10px;
+      font-size: 3rem;
+      opacity: 0.3;
+      animation: float-bag 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes float-bag {
+      from {
+        transform: translateY(0);
+        opacity: 0.25;
+      }
+      to {
+        transform: translateY(-12px);
+        opacity: 0.5;
+      }
     }
 
     .sc-small {
-      font-size: 0.85rem;
-      color: var(--sc-text-muted);
+      font-size: 0.86rem;
+      color: #4b5563;
     }
 
-    /* FINAL CTA */
-
+    /* Final CTA */
     .sc-final-cta {
-      background: radial-gradient(circle at top, #1e293b 0, #020617 70%);
-      border-radius: 22px;
-      border: 1px solid rgba(148,163,184,0.5);
+      background: linear-gradient(135deg, #0f172a, #111827);
+      border-radius: 24px;
       padding: 18px 16px 20px;
+      color: #e5e7eb;
       text-align: center;
-      box-shadow:
-        0 0 0 1px rgba(15,23,42,0.8),
-        0 25px 70px rgba(0,0,0,0.9);
+      box-shadow: var(--shadow-soft);
+      margin-top: 32px;
+    }
+
+    .sc-final-cta h2 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      color: #f9fafb;
     }
 
     .sc-final-cta p {
-      color: var(--sc-text-muted);
+      margin: 6px 0;
+      font-size: 0.95rem;
+      color: #e5e7eb;
     }
 
     .sc-final-copy {
       font-weight: 500;
-      color: #e5e7eb;
     }
 
-    /* ANIMATIONS ON SCROLL */
-
-    .sc-animate-in {
+    /* Scroll animations */
+    .sc-animate {
       opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transform: translateY(26px);
+      transition: opacity 0.35s ease-out, transform 0.35s ease-out;
     }
 
-    .sc-animate-in.sc-visible {
+    .sc-animate.sc-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* SKINS */
-
-    .sc-skin-nokia .sc-game-shell {
-      border-radius: 32px;
-      background: radial-gradient(circle at top, #020617 0, #020617 40%, #000000 100%);
-    }
-
-    .sc-skin-neon .sc-game-shell {
-      background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #000 100%);
-      box-shadow:
-        0 0 0 2px rgba(94,234,212,0.4),
-        0 0 40px rgba(94,234,212,0.7),
-        0 30px 80px rgba(0,0,0,0.9);
-    }
-
-    .sc-skin-neon .sc-game-screen-wrap {
-      border-color: rgba(94,234,212,0.7);
-    }
-
-    .sc-skin-arcade .sc-game-shell {
-      background: radial-gradient(circle at top, #1f2937 0, #020617 50%, #000 100%);
-      box-shadow:
-        0 0 0 2px rgba(59,130,246,0.4),
-        0 30px 80px rgba(0,0,0,0.95);
-    }
-
-    .sc-skin-handheld .sc-game-shell {
-      background: radial-gradient(circle at top left, #111827 0, #020617 50%, #000 100%);
-      box-shadow:
-        0 0 0 2px rgba(249,115,22,0.4),
-        0 30px 80px rgba(0,0,0,0.95);
-    }
-
-    /* RESPONSIVE FONT TWEAKS */
-
-    @media (max-width: 600px) {
-      body {
-        font-size: 15px;
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+      .sc-hero {
+        padding: 18px 14px 16px;
       }
-      h1 {
-        font-size: 1.7rem;
+      .sc-hero h1 {
+        font-size: 1.8rem;
       }
-      h2 {
-        font-size: 1.4rem;
+      .sc-game-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .sc-control-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .sc-game-shell::before {
+        top: -24px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="sc-page-wrap sc-skin-nokia" id="scPageRoot">
+  <div class="sc-page-wrap">
     <!-- HERO -->
-    <section class="sc-hero sc-animate-in">
-      <div class="sc-hero-tagline">
-        <span>🕹️ Interactive Growth Simulator</span>
-        <span>Built by SearchConverts</span>
+    <section class="sc-hero">
+      <div class="sc-badge">
+        🎮 <span>Interactive Growth Simulator by SearchConverts</span>
       </div>
-      <h1>Growth Isn’t Luck. It’s Behavior, Strategy, and Momentum.</h1>
-      <p class="sc-hero-lede">
+      <h1>Growth Isn’t Luck. It’s Behavior, Psychology, and Momentum.</h1>
+      <p>
         Most business owners feel like growth is random — a good month here, a dry spell there.
-        But growth follows patterns. It rewards consistent action, smart strategy, and the right
+        But real growth follows patterns. It rewards consistent action, sharp strategy, and the right
         mix of marketing channels working together.
       </p>
       <p class="sc-hero-sub">
-        Play the <strong>Grow My Business Game</strong> to feel how momentum builds — then imagine those same
-        psychological triggers driving your website, ads, SEO, and brand.
+        Play the <strong>Grow My Business Game</strong> and feel what compounding momentum looks like — then imagine
+        that same engine behind your website, SEO, ads, and brand.
       </p>
       <div class="sc-hero-cta">
         <a href="tel:17207128615" class="sc-btn sc-btn-primary">Call 720-712-8615</a>
-        <a href="#scGameSection" class="sc-btn sc-btn-ghost">Skip to Game ↓</a>
+        <a href="#sc-game" class="sc-btn sc-btn-ghost">Play the Growth Game ↓</a>
       </div>
     </section>
 
-    <!-- COMPARISON -->
-    <section class="sc-section sc-animate-in">
-      <h2>Old Marketing vs. Modern Growth Systems</h2>
-      <p>
-        If your marketing still feels like guesswork, you’re probably stuck in the “retro” column.
-        SearchConverts exists to move you into the modern growth column — and keep you there.
-      </p>
-      <div class="sc-grid-three">
-        <div class="sc-card sc-card-soft">
-          <h3>Old Marketing</h3>
-          <ul>
-            <li>Random tactics and sporadic “Hail Mary” campaigns</li>
-            <li>“Build it and hope they come” websites</li>
-            <li>No real tracking or meaningful follow-up</li>
-            <li>Relying on luck, referrals, and slow word of mouth</li>
-            <li>Generic messages that could belong to anyone</li>
-          </ul>
-        </div>
-        <div class="sc-card sc-card-neon">
-          <h3>Modern Growth</h3>
-          <ul>
-            <li>Unified system across search, content, and social</li>
-            <li>Websites built as 24/7 salespeople — not brochures</li>
-            <li>CRM, nurture, and retention baked into the plan</li>
-            <li>SEO + AIO + psychology working together</li>
-            <li>Clear positioning that speaks to the right people</li>
-          </ul>
-        </div>
-        <div class="sc-card sc-card-soft">
-          <h3>Your Growth</h3>
-          <ul>
-            <li>More of the <em>right</em> leads, not just more clicks</li>
-            <li>Higher conversion from traffic you already get</li>
-            <li>Stronger customer retention and repeat business</li>
-            <li>Momentum that compounds month after month</li>
-            <li>A marketing engine you actually understand</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- PSYCHOLOGY -->
-    <section class="sc-section sc-animate-in">
-      <h2>The Psychology Behind the Game (and Your Marketing)</h2>
-      <p>
-        The Grow My Business Game isn’t just fun — it’s built on the same psychological principles
-        that drive real customer behavior and sales.
-      </p>
-      <div class="sc-grid-three">
-        <div class="sc-card sc-card-soft">
-          <h3>Reward Loops</h3>
-          <p>
-            Every “meal” you collect makes the snake grow. In business, every call booked, review earned,
-            and email sent is a microscopic win that compounds.
-          </p>
-        </div>
-        <div class="sc-card sc-card-soft">
-          <h3>Progress Visibility</h3>
-          <p>
-            When you can see your score, your stage, and your “health bar,” you stay motivated.
-            We build dashboards and funnels that make growth visible, not mysterious.
-          </p>
-        </div>
-        <div class="sc-card sc-card-soft">
-          <h3>Challenge & Stakes</h3>
-          <p>
-            The game gets harder as you grow. So does business. That’s why your marketing systems
-            need to scale with you — not collapse under success.
-          </p>
-        </div>
-      </div>
-      <p>
-        We can bake these same triggers into your ads, landing pages, email flows,
-        and follow-up sequences — so your marketing naturally pulls people in and pushes them forward.
-      </p>
-      <div class="sc-badges-row">
-        <span class="sc-badge">⚙️ Behavioral design</span>
-        <span class="sc-badge">🔁 Compounding actions</span>
-        <span class="sc-badge">🧠 Emotional triggers</span>
-        <span class="sc-badge">📊 Conversion psychology</span>
-      </div>
-    </section>
-
-    <!-- GAME SECTION -->
-    <section class="sc-section sc-game-section sc-animate-in" id="scGameSection">
-      <h2>Play the Grow My Business Game</h2>
-      <p>
-        Choose your mode, customize your console, and use your keyboard arrows (or on-screen controls)
-        to grow your “marketing snake.” Hit milestones to unlock fun messages — and imagine those same
-        strategies working inside your real-world business.
+    <!-- GAME WRAP -->
+    <section id="sc-game" class="sc-game-wrap sc-animate">
+      <h2 style="margin: 0 0 10px; font-size: 1.4rem;">Play the Grow My Business Game</h2>
+      <p style="margin: 0 0 10px; font-size: 0.95rem; color: #e5e7eb;">
+        Choose a mode, hit <strong>Start</strong>, and use your arrow keys or the on-screen controller.
+        Watch how each “win” you collect — from SEO to social proof to donuts 🍩 — changes the way your
+        business grows on the dashboard.
       </p>
 
-      <div class="sc-game-shell-wrap">
-        <!-- GAME SHELL -->
+      <div class="sc-game-layout">
+        <!-- Left: game + controls -->
         <div>
           <div class="sc-game-shell">
-            <div class="sc-game-shell-inner">
-              <div class="sc-game-topbar">
-                <div class="sc-game-logo">SC</div>
-                <div class="sc-game-status">
-                  <span>Mode:</span> <strong id="scModeLabel">Classic</strong>
-                  <span>Score:</span> <strong id="scScore">0</strong>
-                  <span class="sc-timer-wrap" id="scTimerWrap" hidden>
-                    Time left: <strong id="scTimer">60s</strong>
-                  </span>
-                </div>
-                <div class="sc-health-bar-wrap">
-                  <span class="sc-health-label">Momentum</span>
-                  <div class="sc-health-track">
-                    <div class="sc-health-fill" id="scHealthFill"></div>
+            <div class="sc-game-topbar">
+              <div class="sc-game-logo">SC</div>
+              <div class="sc-game-status">
+                <span>Mode: <strong id="scModeLabel">Classic</strong></span>
+                <span>Score: <strong id="scScore">0</strong></span>
+                <span class="sc-timer-pill" id="scTimerWrap" style="display:none;">
+                  ⏳ <span>Time left: <strong id="scTimer">60s</strong></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="sc-screen-wrap">
+              <canvas id="scSnakeCanvas" width="360" height="360"></canvas>
+              <div id="scSpeechBubble" class="sc-speech-bubble"></div>
+            </div>
+
+            <div class="sc-controls-panel">
+              <div class="sc-control-row">
+                <div class="sc-control-group">
+                  <label>Game mode</label>
+                  <div class="sc-mode-toggle" id="scModeToggle">
+                    <button type="button" class="sc-toggle-btn sc-toggle-active" data-mode="classic">
+                      Classic
+                    </button>
+                    <button type="button" class="sc-toggle-btn" data-mode="growth">
+                      Growth Mode
+                    </button>
+                    <button type="button" class="sc-toggle-btn" data-mode="donut">
+                      Donut Dash
+                    </button>
+                    <button type="button" class="sc-toggle-btn" data-mode="alphabet">
+                      ABC Adventure
+                    </button>
+                    <button type="button" class="sc-toggle-btn" data-mode="countdown">
+                      Beat the Clock
+                    </button>
                   </div>
                 </div>
               </div>
 
-              <div class="sc-game-screen-wrap">
-                <div class="sc-game-screen">
-                  <canvas id="scSnakeCanvas" width="360" height="360"></canvas>
-                  <div id="scSpeechBubble" class="sc-speech-bubble"></div>
+              <div class="sc-control-row">
+                <div class="sc-control-group">
+                  <label>Controller size</label>
+                  <select id="scControllerSize" class="sc-select">
+                    <option value="sm">Small</option>
+                    <option value="md" selected>Medium</option>
+                    <option value="lg">Large</option>
+                    <option value="xl">Extra-Large</option>
+                  </select>
+                </div>
+                <div class="sc-control-group">
+                  <label>Sound</label>
+                  <button type="button" id="scSoundToggle" class="sc-btn sc-btn-secondary sc-btn-pill">
+                    Sound: On
+                  </button>
                 </div>
               </div>
 
-              <div class="sc-game-controls-panel">
-                <div class="sc-control-row">
-                  <div class="sc-control-group">
-                    <label>Game mode</label>
-                    <div class="sc-mode-toggle">
-                      <button type="button" class="sc-toggle-btn sc-toggle-active" data-mode="classic">Classic</button>
-                      <button type="button" class="sc-toggle-btn" data-mode="growth">Growth Mode</button>
-                      <button type="button" class="sc-toggle-btn" data-mode="adventure">Adventure</button>
-                      <button type="button" class="sc-toggle-btn" data-mode="countdown">Beat the Clock</button>
-                    </div>
-                  </div>
+              <div class="sc-control-row" style="align-items:flex-end;">
+                <div class="sc-transport">
+                  <button type="button" id="scStartBtn" class="sc-btn sc-btn-primary">Start</button>
+                  <button type="button" id="scPauseBtn" class="sc-btn sc-btn-secondary">Pause</button>
+                  <button type="button" id="scResetBtn" class="sc-btn sc-btn-ghost-dark">Reset</button>
                 </div>
-
-                <div class="sc-control-row">
-                  <div class="sc-control-group">
-                    <label>Console skin</label>
-                    <select id="scSkinSelect" class="sc-select">
-                      <option value="sc-skin-nokia">Retro Phone</option>
-                      <option value="sc-skin-neon">Neon Glow</option>
-                      <option value="sc-skin-arcade">Arcade Shell</option>
-                      <option value="sc-skin-handheld">Pocket Console</option>
-                    </select>
+                <div class="sc-dpad-wrap">
+                  <div class="sc-dpad" id="scDpad">
+                    <button class="sc-dir-btn sc-dpad-up" data-dir="up">▲</button>
+                    <button class="sc-dir-btn sc-dpad-left" data-dir="left">◀</button>
+                    <button class="sc-dir-btn sc-dpad-right" data-dir="right">▶</button>
+                    <button class="sc-dir-btn sc-dpad-down" data-dir="down">▼</button>
                   </div>
-                  <div class="sc-control-group">
-                    <label>Controller size</label>
-                    <select id="scControllerSize" class="sc-select">
-                      <option value="auto">Auto</option>
-                      <option value="sm">Small</option>
-                      <option value="md" selected>Medium</option>
-                      <option value="lg">Large</option>
-                      <option value="xl">Extra-Large</option>
-                    </select>
-                  </div>
-                  <div class="sc-control-group">
-                    <label>Sound</label>
-                    <button type="button" id="scSoundToggle" class="sc-btn sc-btn-pill">Sound: On</button>
-                  </div>
-                </div>
-
-                <div class="sc-control-row sc-control-row-bottom">
-                  <div class="sc-transport">
-                    <button type="button" id="scStartBtn" class="sc-btn sc-btn-primary">Start</button>
-                    <button type="button" id="scPauseBtn" class="sc-btn sc-btn-secondary">Pause</button>
-                    <button type="button" id="scResetBtn" class="sc-btn sc-btn-ghost sc-btn-ghost-small">Reset</button>
-                  </div>
-                  <div class="sc-dpad-wrap">
-                    <div class="sc-dpad" id="scDpad" data-size="md">
-                      <button class="sc-dir-btn sc-dpad-up" data-dir="up">▲</button>
-                      <button class="sc-dir-btn sc-dpad-left" data-dir="left">◀</button>
-                      <button class="sc-dir-btn sc-dpad-right" data-dir="right">▶</button>
-                      <button class="sc-dir-btn sc-dpad-down" data-dir="down">▼</button>
-                    </div>
-                    <div class="sc-dpad-hint">Use arrow keys or tap</div>
-                  </div>
+                  <div class="sc-dpad-hint">Use arrow keys or tap</div>
                 </div>
               </div>
             </div>
           </div>
+
           <p class="sc-sim-note">
-            Pro tip: In <strong>Beat the Clock</strong>, the timer represents the “end-of-career” clock.
-            Grow your business before time runs out — in the game and in real life.
+            Tip: Try <strong>Donut Dash</strong> or <strong>ABC Adventure</strong> when you need a brain break — or run
+            <strong>Beat the Clock</strong> as your “end-of-life timer” and see how much growth you can pack in before time runs out.
           </p>
         </div>
 
-        <!-- GROWTH PANEL -->
+        <!-- Right: dashboard -->
         <aside class="sc-growth-panel">
           <h3>Business Growth Dashboard</h3>
           <div class="sc-growth-main">
@@ -1003,96 +924,139 @@
           </div>
           <div class="sc-growth-row">
             <span>Customers arriving:</span>
-            <span class="sc-customers" id="scCustomerRow">—</span>
+            <span id="scCustomerRow" class="sc-customers">—</span>
           </div>
           <div class="sc-growth-row">
             <span>Momentum:</span>
-            <span id="scMomentumLabel">Very low</span>
+            <div class="sc-progress-wrapper">
+              <div id="scProgressBar" class="sc-progress-bar"></div>
+            </div>
           </div>
           <div class="sc-growth-note">
-            Each score milestone unlocks a new “business stage” and a different way to grow —
-            just like real marketing campaigns.
+            Each score milestone unlocks a new “business stage” and a fresh insight about your marketing.
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- HUMOR / MONEY BAG -->
-    <section class="sc-section sc-animate-in">
-      <div class="sc-two-col">
+    <!-- OLD MARKETING VS MODERN GROWTH -->
+    <section class="sc-section sc-animate">
+      <h2 style="color:#0f172a;">Old Marketing vs. Modern Growth Systems</h2>
+      <p>
+        If your marketing still feels like guesswork, you’re probably stuck in the “retro” column.
+        SearchConverts exists to move you into the modern growth column — and keep you there.
+      </p>
+
+      <div class="sc-grid sc-grid-3">
         <div class="sc-card sc-card-soft">
-          <h2>Chasing the Bag (In a Good Way)</h2>
-          <p>
-            In the game you’re literally chasing icons and donuts that make you bigger.
-            In real life, the “bag” is things like:
-          </p>
-          <ul class="sc-bullets">
-            <li>A Google Business Profile that shows up every time people search</li>
-            <li>Landing pages that don’t leak visitors or scare them away</li>
-            <li>Follow-up sequences that refuse to forget leads</li>
-            <li>Reviews that make strangers instantly trust you</li>
+          <h3>Old Marketing</h3>
+          <ul class="sc-list">
+            <li><span>🧩</span><span>Random tactics and sporadic campaigns</span></li>
+            <li><span>🧱</span><span>“Build it and hope they come” websites</span></li>
+            <li><span>🙈</span><span>No real tracking or follow-up</span></li>
+            <li><span>🕰️</span><span>Relying only on referrals and slow word of mouth</span></li>
+            <li><span>🤷‍♂️</span><span>Generic messages that could belong to anyone</span></li>
           </ul>
-          <p class="sc-small">
-            We can help you stop chasing random “boosts” and start collecting meaningful “bags”
-            — the kind that show up in your bank account and your peace of mind.
-          </p>
         </div>
-        <div class="sc-card sc-card-money">
-          <div class="sc-money-bubble">
-            💬 “Get a bag, not just a ‘boost.’”
-          </div>
-          <p>
-            Imagine this same style of interactive, funny, “sticky” experience living on your website —
-            customized to your products, your services, and your story.
-          </p>
-          <p>
-            When people play with your brand, they stay longer, remember you more, and talk about you later.
-            That’s how “just a game” quietly turns into real leads.
-          </p>
-          <a href="tel:17207128615" class="sc-btn sc-btn-primary sc-btn-full">
-            Get a Custom Interactive Campaign
-          </a>
+        <div class="sc-card sc-card-soft">
+          <h3>Modern Growth Engine</h3>
+          <ul class="sc-list">
+            <li><span>🌐</span><span>Unified system across search, content, and social</span></li>
+            <li><span>🧠</span><span>Websites built as 24/7 salespeople, not brochures</span></li>
+            <li><span>📬</span><span>CRM, follow-up, and nurturing baked in</span></li>
+            <li><span>🧪</span><span>SEO + AIO + testing working together</span></li>
+            <li><span>🎯</span><span>Clear positioning that speaks to the right people</span></li>
+          </ul>
+        </div>
+        <div class="sc-card sc-card-soft">
+          <h3>Your Growth</h3>
+          <ul class="sc-list">
+            <li><span>📞</span><span>More of the right leads, not just more clicks</span></li>
+            <li><span>📈</span><span>Higher conversion rates from the traffic you already get</span></li>
+            <li><span>🤝</span><span>Stronger customer retention and repeat business</span></li>
+            <li><span>🚀</span><span>Momentum that compounds month after month</span></li>
+            <li><span>🧭</span><span>A marketing engine you actually understand and can improve</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- SECTION: APPLY THIS TO THEIR ADS -->
-    <section class="sc-section sc-animate-in">
-      <div class="sc-card sc-card-soft">
-        <h2>Put These Same Triggers to Work in Your Marketing</h2>
-        <p>
-          Whether you sell walk-in tubs, coaching, home services, e-commerce products,
-          or something totally unique — the psychology behind this game can power your campaigns.
-        </p>
-        <ul class="sc-bullets">
-          <li><strong>Emotion first, logic second.</strong> People decide with feeling, then justify with facts.</li>
-          <li><strong>Visible progress.</strong> Funnels, dashboards, and “upgrades” that show people where they are.</li>
-          <li><strong>Scarcity and stakes.</strong> Deadlines, timers, and limited bonuses that make action feel important.</li>
-          <li><strong>Identity.</strong> Copy and visuals that make people say “this is for me.”</li>
-        </ul>
-        <p>
-          We can design ad campaigns, landing pages, and interactive tools that use these same mechanics
-          to keep people moving toward your offers — instead of drifting away to a competitor.
-        </p>
-        <div class="sc-hero-cta">
-          <a href="tel:17207128615" class="sc-btn sc-btn-primary">Talk About Interactive Ideas</a>
-          <span style="font-size:0.85rem;color:var(--sc-text-muted);">
-            No pressure, no pitch deck — just ideas tailored to your business.
-          </span>
+    <!-- PSYCHOLOGY SECTION -->
+    <section class="sc-section sc-animate sc-section-dark" style="background:rgba(15,23,42,0.96); border-radius:24px; padding:18px 16px; margin-top:28px; box-shadow:var(--shadow-soft);">
+      <h2>The Psychology Behind the Game (And Your Marketing)</h2>
+      <p>
+        The Grow My Business Game isn’t just fun — it’s wired with the same psychological triggers that drive real-world behavior:
+      </p>
+
+      <div class="sc-grid sc-grid-3" style="margin-top:10px;">
+        <div class="sc-card sc-card-dark">
+          <h3>Reward Loops</h3>
+          <p>Each “win” — a money bag, donut, or letter — lights up your reward system. The same thing happens when leads, calls, and sales show up.</p>
+        </div>
+        <div class="sc-card sc-card-dark">
+          <h3>Visible Progress</h3>
+          <p>Watching the snake and dashboard grow is motivating. Your marketing should feel the same: clear metrics, clear wins, clear next steps.</p>
+        </div>
+        <div class="sc-card sc-card-dark">
+          <h3>End-of-Life Timer</h3>
+          <p>Beat-the-Clock mode is silly… until you realize time is the real constraint. Waiting 5 years to fix your marketing is the most expensive “loss.”</p>
+        </div>
+      </div>
+
+      <p style="margin-top:10px;">
+        We can bake these same principles into your campaigns — playful hooks, emotional triggers, clear progress, and smart follow-up — so your marketing keeps people leaning in instead of tuning you out.
+      </p>
+    </section>
+
+    <!-- HUMOR / MONEY BAG SECTION -->
+    <section class="sc-section sc-animate">
+      <div class="sc-two-col">
+        <div class="sc-card sc-card-soft">
+          <h2>Chasing the Bag (In a Good Way)</h2>
+          <p>
+            In the game, you’re literally chasing little icons that make you bigger. In real life, those icons are things like:
+          </p>
+          <ul class="sc-list">
+            <li><span>📍</span><span>Dialed-in Google Business Profile that shows up every time</span></li>
+            <li><span>🧲</span><span>Landing pages that don’t leak visitors</span></li>
+            <li><span>📧</span><span>Follow-up that doesn’t “forget” leads</span></li>
+            <li><span>⭐</span><span>Reviews that make strangers instantly trust you</span></li>
+          </ul>
+          <p class="sc-small" style="margin-top:8px;">
+            We help you stop chasing random “boosts” and start stacking real bags — the kind that show up in your bank account, not just your notifications.
+          </p>
+        </div>
+        <div class="sc-card sc-card-soft sc-card-money">
+          <div class="sc-money-bubble">
+            <span>💰</span>
+            <span>“Get a bag, not just a ‘boost.’”</span>
+          </div>
+          <p>
+            Imagine this same style of interactive, funny, sticky experience living on your website,
+            customized to your products, your services, and your story.
+          </p>
+          <p>
+            We can design gamified funnels that make people laugh, think, and most importantly —
+            <strong>take action</strong>.
+          </p>
+          <a href="tel:17207128615" class="sc-btn sc-btn-primary sc-btn-pill" style="margin-top:10px; width:100%; justify-content:center;">
+            Get a Custom Interactive Campaign
+          </a>
+          <div class="sc-floating-bag">🧳</div>
         </div>
       </div>
     </section>
 
     <!-- FINAL CTA -->
-    <section class="sc-section sc-final-cta sc-animate-in">
+    <section class="sc-final-cta sc-animate">
       <h2>Ready to Grow Your Business On Purpose?</h2>
       <p>
-        If a simple game can help you <em>feel</em> how growth is created, imagine what happens
-        when we apply the same psychology, structure, and testing to your entire marketing system.
+        If a simple game can help you <em>feel</em> how growth is created, imagine what happens when
+        we aim that same psychology, structure, and testing at your entire marketing system.
       </p>
       <p>
-        SearchConverts helps turn scattered efforts into a clear, measurable growth engine —
-        so you’re not just busy, you’re building momentum.
+        SearchConverts turns scattered tactics into a clear, measurable growth engine — so you’re not just busy,
+        you’re building momentum.
       </p>
       <p class="sc-final-copy">
         Call <strong>720-712-8615</strong> for a marketing evaluation and to explore interactive experiences,
@@ -1102,9 +1066,26 @@
     </section>
   </div>
 
+  <!-- END OVERLAY -->
+  <div id="scEndOverlay" class="sc-end-overlay">
+    <div class="sc-end-card">
+      <h2 id="scEndTitle">Nice run!</h2>
+      <p id="scEndMessage">
+        You just got a taste of how small wins stack up. Ready to build a real-world growth system around that?
+      </p>
+      <p style="margin-top:8px; font-size:0.84rem; color:#9ca3af;">
+        Tip: Try a different mode next — Growth, Donut Dash, ABC Adventure, or Beat the Clock.
+      </p>
+      <div style="margin-top:10px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button type="button" id="scPlayAgainBtn" class="sc-btn sc-btn-primary">Play Again</button>
+        <a href="tel:17207128615" class="sc-btn sc-btn-ghost">Talk Strategy</a>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Simple scroll animation
-    (function () {
+    // -------- Scroll animations ----------
+    (function() {
       const observer = new IntersectionObserver(
         entries => {
           entries.forEach(entry => {
@@ -1114,145 +1095,151 @@
             }
           });
         },
-        { threshold: 0.1 }
+        { threshold: 0.15 }
       );
-      document.querySelectorAll('.sc-animate-in').forEach(el => observer.observe(el));
+
+      document.querySelectorAll('.sc-animate').forEach(el => observer.observe(el));
     })();
 
-    // GAME LOGIC
-    (function () {
+    // -------- Game logic ----------
+    (function() {
       const canvas = document.getElementById('scSnakeCanvas');
       const ctx = canvas.getContext('2d');
 
       const cols = 20;
       const rows = 20;
       const cellSize = canvas.width / cols;
-
       const WIN_SCORE = 20;
-      const COUNTDOWN_SECONDS = 60;
 
-      let snake = [];
-      let direction = 'right';
-      let nextDirection = 'right';
-      let food = null;
-      let obstacles = [];
+      let snake;
+      let direction;
+      let nextDirection;
+      let food;
+      let obstacles;
       let mode = 'classic';
+      let score = 0;
       let running = false;
       let loopId = null;
-      let score = 0;
-      let timer = COUNTDOWN_SECONDS;
-      let timerInterval = null;
-      let speechTimeout = null;
+      let countdownInterval = null;
+      let timeLeft = 60;
       let soundOn = true;
-      let audioCtx = null;
 
       const modeLabel = document.getElementById('scModeLabel');
       const scoreLabel = document.getElementById('scScore');
       const timerWrap = document.getElementById('scTimerWrap');
       const timerEl = document.getElementById('scTimer');
-      const healthFill = document.getElementById('scHealthFill');
       const speechBubble = document.getElementById('scSpeechBubble');
-      const pageRoot = document.getElementById('scPageRoot');
-      const skinSelect = document.getElementById('scSkinSelect');
-      const controllerSizeSelect = document.getElementById('scControllerSize');
       const soundToggle = document.getElementById('scSoundToggle');
-      const dpad = document.getElementById('scDpad');
 
       const businessIconEl = document.getElementById('scBusinessIcon');
       const businessStageEl = document.getElementById('scBusinessStage');
       const businessDescEl = document.getElementById('scBusinessDesc');
       const customerRowEl = document.getElementById('scCustomerRow');
-      const momentumLabelEl = document.getElementById('scMomentumLabel');
+      const progressBarEl = document.getElementById('scProgressBar');
 
-      const stages = [
+      const endOverlay = document.getElementById('scEndOverlay');
+      const endTitleEl = document.getElementById('scEndTitle');
+      const endMessageEl = document.getElementById('scEndMessage');
+      const playAgainBtn = document.getElementById('scPlayAgainBtn');
+
+      const modeButtons = document.querySelectorAll('#scModeToggle .sc-toggle-btn');
+      const startBtn = document.getElementById('scStartBtn');
+      const pauseBtn = document.getElementById('scPauseBtn');
+      const resetBtn = document.getElementById('scResetBtn');
+      const controllerSizeSelect = document.getElementById('scControllerSize');
+      const dpad = document.getElementById('scDpad');
+
+      const businessStages = [
         {
-          minScore: 0,
           icon: '🏚️',
           stage: 'Struggling presence',
-          desc: 'You exist online, but customers can’t really find or trust you yet.',
-          momentum: 'Very low'
+          desc: 'You exist online, but customers can’t really find or trust you yet.'
         },
         {
-          minScore: 4,
           icon: '🏠',
           stage: 'Basic online home',
-          desc: 'You’ve got a site and some listings, but things still feel scattered.',
-          momentum: 'Warming up'
+          desc: 'You’ve got a site and some listings, but your strategy is still scattered.'
         },
         {
-          minScore: 8,
           icon: '🏬',
           stage: 'Growing local brand',
-          desc: 'Local search, reviews, and clear offers are starting to work for you.',
-          momentum: 'Noticeable'
+          desc: 'Local search, reviews, and clear offers are starting to work for you.'
         },
         {
-          minScore: 14,
           icon: '🏢',
           stage: 'Trusted regional name',
-          desc: 'Your marketing finally feels consistent — people recognize your brand.',
-          momentum: 'Strong'
+          desc: 'Your marketing feels consistent, and customers recognize your brand.'
         },
         {
-          minScore: 20,
           icon: '🏙️',
           stage: 'Multi-location authority',
-          desc: 'You show up where it matters and win higher-value customers.',
-          momentum: 'High'
+          desc: 'You’re showing up everywhere that matters and winning better leads.'
         },
         {
-          minScore: 28,
           icon: '🌎',
           stage: 'Category leader',
-          desc: 'Your brand sets the standard. Marketing amplifies, not just advertises.',
-          momentum: 'Dominant'
+          desc: 'Your brand sets the standard. Marketing amplifies, not just advertises.'
         }
       ];
 
-      const growthTips = [
-        'Your website is a salesperson. Make sure it knows what to say and who it’s talking to.',
-        'Google Business Profile is free — a fully optimized profile can quietly feed you leads for years.',
-        'People scan, not read. Use short paragraphs and bold key ideas.',
-        'Social proof is rocket fuel. Reviews and photos make your claims believable.',
-        'Follow-up is your silent multiplier. Many “dead leads” are just un-nurtured opportunities.',
-        'People buy outcomes, not services. Lead with what changes for them.'
+      const growthFood = [
+        { emoji: '📈', label: 'SEO boost' },
+        { emoji: '⭐', label: 'Social proof' },
+        { emoji: '✉️', label: 'Email list' },
+        { emoji: '📍', label: 'Local visibility' },
+        { emoji: '🔗', label: 'Backlink win' },
+        { emoji: '🎯', label: 'Targeted traffic' },
+        { emoji: '📊', label: 'Better analytics' },
+        { emoji: '💬', label: 'Engagement' }
       ];
 
-      const obstacleMessages = [
-        'Competitor sale: they drop prices, but you stay profitable with better positioning.',
-        'Algorithm change: SEO wobble — consistent content wins the long game.',
-        'Shiny-object syndrome: ignore random tactics, stick to the system.',
-        'Ad fatigue: refresh the creative instead of abandoning the campaign.'
+      const donutFood = [
+        { emoji: '🍩', label: 'Donut with sprinkles' },
+        { emoji: '🥐', label: 'Croissant fuel' },
+        { emoji: '🍰', label: 'Slice of growth cake' },
+        { emoji: '🍪', label: 'Cookie conversion' }
       ];
 
-      function beep() {
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+      let currentFoodMeta = null;
+
+      // sound helpers (very simple “bip” using Web Audio if available)
+      function playBlip(freq, duration) {
         if (!soundOn) return;
         try {
-          if (!audioCtx) {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          }
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          const ctxAudio = new AudioContext();
+          const osc = ctxAudio.createOscillator();
+          const gain = ctxAudio.createGain();
+          osc.frequency.value = freq;
           osc.type = 'square';
-          osc.frequency.value = 520;
-          gain.gain.value = 0.07;
           osc.connect(gain);
-          gain.connect(audioCtx.destination);
+          gain.connect(ctxAudio.destination);
+          gain.gain.setValueAtTime(0.15, ctxAudio.currentTime);
           osc.start();
-          setTimeout(() => osc.stop(), 80);
+          osc.stop(ctxAudio.currentTime + duration);
+          osc.onended = () => ctxAudio.close();
         } catch (e) {
-          // ignore
+          // fail silently
         }
       }
 
-      function initGame(newMode) {
-        mode = newMode || mode || 'classic';
-        modeLabel.textContent =
-          mode === 'growth' ? 'Growth Mode' :
-          mode === 'adventure' ? 'Adventure' :
-          mode === 'countdown' ? 'Beat the Clock' :
-          'Classic';
+      function showSpeech(text) {
+        if (!speechBubble) return;
+        speechBubble.textContent = text;
+        speechBubble.classList.add('sc-show');
+        setTimeout(() => {
+          speechBubble.classList.remove('sc-show');
+        }, 1800);
+      }
 
+      function rng(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function initGame(newMode) {
+        if (newMode) mode = newMode;
         snake = [
           { x: 10, y: 10 },
           { x: 9, y: 10 },
@@ -1261,102 +1248,87 @@
         direction = 'right';
         nextDirection = 'right';
         score = 0;
-        timer = COUNTDOWN_SECONDS;
         obstacles = [];
         running = false;
         clearInterval(loopId);
-        stopTimer();
-        timerWrap.hidden = mode !== 'countdown';
-        timerEl.textContent = timer + 's';
+        clearInterval(countdownInterval);
+        loopId = null;
+        countdownInterval = null;
+        timeLeft = 60;
+        timerEl.textContent = timeLeft + 's';
 
-        placeFood();
-        if (mode === 'adventure' || mode === 'growth') {
-          placeObstacles();
+        if (mode === 'countdown') {
+          timerWrap.style.display = 'inline-flex';
+        } else {
+          timerWrap.style.display = 'none';
         }
 
-        updateHud();
+        modeLabel.textContent = humanMode(mode);
+        scoreLabel.textContent = '0';
+        currentFoodMeta = null;
+        placeFood();
+        maybeAddInitialObstacle();
         updateGrowthPanel();
-        drawBoard();
-        drawSnake();
-        drawFood();
-        hideSpeech();
+        draw();
+      }
+
+      function humanMode(m) {
+        switch (m) {
+          case 'growth': return 'Growth Mode';
+          case 'donut': return 'Donut Dash';
+          case 'alphabet': return 'ABC Adventure';
+          case 'countdown': return 'Beat the Clock';
+          default: return 'Classic';
+        }
       }
 
       function placeFood() {
         let valid = false;
         let fx, fy;
         while (!valid) {
-          fx = Math.floor(Math.random() * cols);
-          fy = Math.floor(Math.random() * rows);
-          if (!snake.some(s => s.x === fx && s.y === fy) &&
+          fx = rng(0, cols - 1);
+          fy = rng(0, rows - 1);
+          if (!snake.some(seg => seg.x === fx && seg.y === fy) &&
               !obstacles.some(o => o.x === fx && o.y === fy)) {
             valid = true;
           }
         }
+        food = { x: fx, y: fy };
 
-        let type = 'normal';
-        if (mode === 'growth') type = 'growth';
-        if (mode === 'adventure') type = Math.random() < 0.2 ? 'donut' : 'normal';
-        if (mode === 'countdown') type = 'growth';
-
-        food = { x: fx, y: fy, type };
+        if (mode === 'growth') {
+          currentFoodMeta = growthFood[rng(0, growthFood.length - 1)];
+        } else if (mode === 'donut') {
+          currentFoodMeta = donutFood[rng(0, donutFood.length - 1)];
+        } else if (mode === 'alphabet') {
+          const letterIndex = rng(0, letters.length - 1);
+          currentFoodMeta = { emoji: letters[letterIndex], label: 'Letter ' + letters[letterIndex] };
+        } else if (mode === 'countdown') {
+          currentFoodMeta = growthFood[rng(0, growthFood.length - 1)];
+        } else {
+          currentFoodMeta = null;
+        }
       }
 
-      function placeObstacles() {
-        obstacles = [];
-        const count = mode === 'adventure' ? 10 : 6;
-        for (let i = 0; i < count; i++) {
-          let ox, oy, valid = false;
-          while (!valid) {
-            ox = Math.floor(Math.random() * cols);
-            oy = Math.floor(Math.random() * rows);
-            if (!snake.some(s => s.x === ox && s.y === oy) &&
-                (!food || (food.x !== ox || food.y !== oy))) {
-              valid = true;
-            }
+      function maybeAddInitialObstacle() {
+        if (mode === 'growth' || mode === 'countdown') {
+          // one competitor billboard in the field
+          addObstacle('competitor');
+        }
+      }
+
+      function addObstacle(type) {
+        let valid = false;
+        let ox, oy;
+        while (!valid) {
+          ox = rng(0, cols - 1);
+          oy = rng(0, rows - 1);
+          if (!snake.some(seg => seg.x === ox && seg.y === oy) &&
+              !obstacles.some(o => o.x === ox && o.y === oy) &&
+              !(food && food.x === ox && food.y === oy)) {
+            valid = true;
           }
-          obstacles.push({ x: ox, y: oy });
         }
-      }
-
-      function startGame() {
-        if (running) return;
-        running = true;
-        clearInterval(loopId);
-        loopId = setInterval(gameLoop, 120);
-
-        if (mode === 'countdown') {
-          startTimer();
-        }
-      }
-
-      function pauseGame() {
-        running = false;
-        clearInterval(loopId);
-        stopTimer();
-      }
-
-      function resetGame() {
-        initGame(mode);
-      }
-
-      function startTimer() {
-        stopTimer();
-        timerInterval = setInterval(() => {
-          timer--;
-          if (timer < 0) timer = 0;
-          timerEl.textContent = timer + 's';
-          if (timer === 0) {
-            gameOver(true);
-          }
-        }, 1000);
-      }
-
-      function stopTimer() {
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-        }
+        obstacles.push({ x: ox, y: oy, type });
       }
 
       function gameLoop() {
@@ -1372,99 +1344,113 @@
 
         // walls
         if (head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows) {
-          return gameOver(false);
+          onGameOver('You hit the edge — staying “small” online is the quietest way to lose.');
+          return;
+        }
+
+        // snake self
+        if (snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+          onGameOver('You collided with your own efforts — scattered tactics can trip you up.');
+          return;
         }
 
         // obstacles
-        if (obstacles.some(o => o.x === head.x && o.y === head.y)) {
-          showSpeech(randomItem(obstacleMessages));
-          return gameOver(false);
-        }
-
-        // self
-        if (snake.some(s => s.x === head.x && s.y === head.y)) {
-          return gameOver(false);
+        const hitObstacle = obstacles.find(o => o.x === head.x && o.y === head.y);
+        if (hitObstacle) {
+          onGameOver('A competitor grabbed attention first. Time to upgrade your strategy.');
+          showSpeech('🚧 Competitor stole the spotlight!');
+          return;
         }
 
         snake.unshift(head);
 
         if (food && head.x === food.x && head.y === food.y) {
           score++;
-          beep();
-          onEatFood();
+          scoreLabel.textContent = String(score);
+          playBlip(880, 0.08);
+          onEat();
           placeFood();
+
+          if ((mode === 'growth' || mode === 'countdown') && score % 6 === 0) {
+            addObstacle('competitor');
+            showSpeech('New obstacle: crowded market. You can still win.');
+          }
         } else {
           snake.pop();
         }
 
-        drawBoard();
-        drawObstacles();
-        drawSnake();
-        drawFood();
-        updateHud();
+        draw();
         updateGrowthPanel();
+
+        if (score >= WIN_SCORE && mode !== 'countdown') {
+          onGameOver('You hit the growth milestone! Let’s turn this into real-world momentum.', true);
+        }
       }
 
-      function gameOver(fromTimer) {
+      function onEat() {
+        if (!currentFoodMeta) {
+          const basicMessages = [
+            'Nice! Consistency beats chaos.',
+            'Another step forward. Keep going.',
+            'Growth loves momentum — not perfection.'
+          ];
+          showSpeech(basicMessages[rng(0, basicMessages.length - 1)]);
+        } else {
+          if (mode === 'donut') {
+            showSpeech('🍩 Donuts in. Revenue out. Seems fair.');
+          } else if (mode === 'alphabet') {
+            showSpeech('🔤 Little ones can learn too — one letter at a time.');
+          } else {
+            showSpeech(currentFoodMeta.label + ' locked in.');
+          }
+        }
+      }
+
+      function onGameOver(message, isWin) {
         running = false;
         clearInterval(loopId);
-        stopTimer();
+        clearInterval(countdownInterval);
+        loopId = null;
+        countdownInterval = null;
 
-        let msg;
-        if (mode === 'countdown' && fromTimer) {
-          msg = "End-of-career timer hit zero. The good news? In real life, you can restart now.";
-        } else if (score >= WIN_SCORE) {
-          msg = "Nice run. You hit a serious growth streak. Imagine this in your real marketing.";
-        } else {
-          msg = "Snake down. Growth is messy — but every restart teaches you something.";
-        }
-        showSpeech(msg);
-      }
-
-      function onEatFood() {
-        const tipIndex = score % growthTips.length;
-        if (mode === 'growth' || mode === 'countdown') {
-          showSpeech(growthTips[tipIndex]);
-        } else if (mode === 'adventure') {
-          showSpeech('Obstacle dodged, opportunity grabbed. That’s how you out-maneuver competitors.');
-        }
-
-        if (mode === 'adventure' && Math.random() < 0.35) {
-          placeObstacles();
-        }
-      }
-
-      function updateHud() {
-        scoreLabel.textContent = String(score);
-
-        const maxForBar = 30;
-        const pct = Math.max(0, Math.min(100, (score / maxForBar) * 100));
-        healthFill.style.width = pct + '%';
+        let title = isWin ? 'Nice Work — You Unlocked a Growth Win' : 'Game Over — But Your Business Can Still Win';
+        endTitleEl.textContent = title;
+        endMessageEl.textContent = message;
+        endOverlay.classList.add('sc-show');
       }
 
       function updateGrowthPanel() {
-        let current = stages[0];
-        for (const s of stages) {
-          if (score >= s.minScore) current = s;
-        }
-        businessIconEl.textContent = current.icon;
-        businessStageEl.textContent = current.stage;
-        businessDescEl.textContent = current.desc;
-        momentumLabelEl.textContent = current.momentum;
+        let stageIndex = 0;
+        if (score >= 3) stageIndex = 1;
+        if (score >= 6) stageIndex = 2;
+        if (score >= 10) stageIndex = 3;
+        if (score >= 15) stageIndex = 4;
+        if (score >= 20) stageIndex = 5;
 
-        const customersCount = Math.min(score, 10);
-        customerRowEl.textContent = customersCount > 0 ? '👤'.repeat(customersCount) : '—';
+        const stage = businessStages[stageIndex];
+        businessIconEl.textContent = stage.icon;
+        businessStageEl.textContent = stage.stage;
+        businessDescEl.textContent = stage.desc;
+
+        const maxCustomers = 10;
+        const customers = Math.min(score, maxCustomers);
+        customerRowEl.textContent = customers > 0 ? '👤'.repeat(customers) : '—';
+
+        const progress = Math.max(0, Math.min(100, (score / 20) * 100));
+        progressBarEl.style.width = progress + '%';
       }
 
-      function drawBoard() {
-        const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-        gradient.addColorStop(0, '#020617');
-        gradient.addColorStop(1, '#000000');
-        ctx.fillStyle = gradient;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // background grid
+        const baseGradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        baseGradient.addColorStop(0, '#020617');
+        baseGradient.addColorStop(1, '#020617');
+        ctx.fillStyle = baseGradient;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // subtle grid for retro feel
-        ctx.strokeStyle = '#111827';
+        ctx.strokeStyle = '#0b1120';
         ctx.lineWidth = 1;
         for (let x = 0; x <= cols; x++) {
           ctx.beginPath();
@@ -1478,26 +1464,47 @@
           ctx.lineTo(canvas.width, y * cellSize);
           ctx.stroke();
         }
-      }
 
-      function drawSnake() {
+        // obstacles
+        obstacles.forEach(o => {
+          ctx.fillStyle = '#dc2626';
+          ctx.fillRect(
+            o.x * cellSize + 4,
+            o.y * cellSize + 4,
+            cellSize - 8,
+            cellSize - 8
+          );
+          ctx.fillStyle = '#fee2e2';
+          ctx.font = Math.floor(cellSize * 0.5) + 'px system-ui';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('X', o.x * cellSize + cellSize / 2, o.y * cellSize + cellSize / 2);
+        });
+
+        // snake
         snake.forEach((seg, index) => {
           const isHead = index === 0;
-          let fill = '#22c55e';
-          if (mode === 'adventure') {
-            fill = isHead ? '#f97316' : '#fb923c';
-          } else if (mode === 'countdown') {
-            fill = isHead ? '#eab308' : '#facc15';
+          if (mode === 'donut') {
+            // silly rainbow snake
+            const colors = ['#f97316', '#facc15', '#22c55e', '#38bdf8', '#a855f7'];
+            ctx.fillStyle = isHead ? '#f97316' : colors[index % colors.length];
+          } else if (mode === 'alphabet') {
+            ctx.fillStyle = isHead ? '#38bdf8' : '#6366f1';
+          } else if (mode === 'growth' || mode === 'countdown') {
+            ctx.fillStyle = isHead ? '#22c55e' : '#16a34a';
+          } else {
+            ctx.fillStyle = isHead ? '#e5e7eb' : '#9ca3af';
           }
-          ctx.fillStyle = fill;
+
           ctx.fillRect(
             seg.x * cellSize + 2,
             seg.y * cellSize + 2,
             cellSize - 4,
             cellSize - 4
           );
+
           if (isHead) {
-            ctx.strokeStyle = '#bbf7d0';
+            ctx.strokeStyle = 'rgba(248, 250, 252, 0.85)';
             ctx.lineWidth = 2;
             ctx.strokeRect(
               seg.x * cellSize + 2,
@@ -1507,53 +1514,35 @@
             );
           }
         });
-      }
 
-      function drawFood() {
-        if (!food) return;
-        const cx = food.x * cellSize + cellSize / 2;
-        const cy = food.y * cellSize + cellSize / 2;
-
-        if (food.type === 'growth') {
-          ctx.font = Math.floor(cellSize * 0.8) + 'px system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('📈', cx, cy);
-        } else if (food.type === 'donut') {
-          ctx.font = Math.floor(cellSize * 0.8) + 'px system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('🍩', cx, cy);
-        } else {
-          ctx.fillStyle = '#f97316';
-          ctx.beginPath();
-          ctx.arc(cx, cy, cellSize * 0.32, 0, Math.PI * 2);
-          ctx.fill();
+        // food
+        if (food) {
+          if (mode === 'growth' || mode === 'countdown' || mode === 'donut' || mode === 'alphabet') {
+            ctx.font = (mode === 'alphabet' ? Math.floor(cellSize * 0.65) : Math.floor(cellSize * 0.8)) + 'px system-ui';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#fef9c3';
+            const symbol = currentFoodMeta ? currentFoodMeta.emoji : '★';
+            ctx.fillText(
+              symbol,
+              food.x * cellSize + cellSize / 2,
+              food.y * cellSize + cellSize / 2
+            );
+          } else {
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(
+              food.x * cellSize + 4,
+              food.y * cellSize + 4,
+              cellSize - 8,
+              cellSize - 8
+            );
+          }
         }
       }
 
-      function drawObstacles() {
-        if (!obstacles.length) return;
-        ctx.fillStyle = '#1f2937';
-        obstacles.forEach(o => {
-          ctx.fillRect(
-            o.x * cellSize + 2,
-            o.y * cellSize + 2,
-            cellSize - 4,
-            cellSize - 4
-          );
-          ctx.fillStyle = '#0f172a';
-          ctx.fillRect(
-            o.x * cellSize + 5,
-            o.y * cellSize + 5,
-            cellSize - 10,
-            cellSize - 10
-          );
-          ctx.fillStyle = '#1f2937';
-        });
-      }
-
+      // Input helpers
       function setDirection(newDir) {
+        if (!running) return;
         if (newDir === 'up' && direction === 'down') return;
         if (newDir === 'down' && direction === 'up') return;
         if (newDir === 'left' && direction === 'right') return;
@@ -1561,66 +1550,19 @@
         nextDirection = newDir;
       }
 
-      function showSpeech(text) {
-        if (!speechBubble) return;
-        if (speechTimeout) {
-          clearTimeout(speechTimeout);
-        }
-        speechBubble.textContent = text;
-        speechBubble.hidden = false;
-        requestAnimationFrame(() => {
-          speechBubble.classList.add('sc-visible');
-        });
-        speechTimeout = setTimeout(hideSpeech, 4000);
-      }
-
-      function hideSpeech() {
-        if (!speechBubble) return;
-        speechBubble.classList.remove('sc-visible');
-        setTimeout(() => {
-          speechBubble.hidden = true;
-        }, 220);
-      }
-
-      function randomItem(arr) {
-        return arr[Math.floor(Math.random() * arr.length)];
-      }
-
-      // EVENT WIRES
-
-      document.getElementById('scStartBtn').addEventListener('click', () => {
-        beep();
-        startGame();
-      });
-
-      document.getElementById('scPauseBtn').addEventListener('click', () => {
-        pauseGame();
-      });
-
-      document.getElementById('scResetBtn').addEventListener('click', () => {
-        resetGame();
-      });
-
-      document.querySelectorAll('.sc-toggle-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.sc-toggle-btn').forEach(b => b.classList.remove('sc-toggle-active'));
-          btn.classList.add('sc-toggle-active');
-          const newMode = btn.getAttribute('data-mode') || 'classic';
-          initGame(newMode);
-        });
-      });
-
-      skinSelect.addEventListener('change', () => {
-        pageRoot.classList.remove('sc-skin-nokia', 'sc-skin-neon', 'sc-skin-arcade', 'sc-skin-handheld');
-        pageRoot.classList.add(skinSelect.value);
-      });
-
-      controllerSizeSelect.addEventListener('change', () => {
-        const val = controllerSizeSelect.value;
-        if (val === 'auto') {
-          dpad.dataset.size = window.innerWidth < 600 ? 'lg' : 'md';
-        } else {
-          dpad.dataset.size = val;
+      window.addEventListener('keydown', e => {
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+          setDirection('up');
+        } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+          setDirection('down');
+        } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+          setDirection('left');
+        } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+          setDirection('right');
+        } else if (e.key === ' ') {
+          if (!running) {
+            startGame();
+          }
         }
       });
 
@@ -1631,15 +1573,23 @@
         });
       });
 
-      document.addEventListener('keydown', e => {
-        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') setDirection('up');
-        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') setDirection('down');
-        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') setDirection('left');
-        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') setDirection('right');
-        if (e.key === ' ' || e.code === 'Space') {
-          if (!running) startGame();
-          else pauseGame();
-        }
+      modeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          modeButtons.forEach(b => b.classList.remove('sc-toggle-active'));
+          btn.classList.add('sc-toggle-active');
+          const newMode = btn.getAttribute('data-mode');
+          initGame(newMode);
+        });
+      });
+
+      controllerSizeSelect.addEventListener('change', () => {
+        const value = controllerSizeSelect.value;
+        let scale = 1;
+        if (value === 'sm') scale = 0.85;
+        if (value === 'md') scale = 1;
+        if (value === 'lg') scale = 1.2;
+        if (value === 'xl') scale = 1.4;
+        dpad.style.transform = 'scale(' + scale + ')';
       });
 
       soundToggle.addEventListener('click', () => {
@@ -1647,12 +1597,63 @@
         soundToggle.textContent = soundOn ? 'Sound: On' : 'Sound: Off';
       });
 
-      // initial
-      if (window.innerWidth < 600) {
-        dpad.dataset.size = 'lg';
-      } else {
-        dpad.dataset.size = 'md';
+      startBtn.addEventListener('click', () => {
+        startGame();
+      });
+
+      pauseBtn.addEventListener('click', () => {
+        if (!running) return;
+        running = false;
+        clearInterval(loopId);
+        clearInterval(countdownInterval);
+        loopId = null;
+        countdownInterval = null;
+        showSpeech('⏸️ Paused — even momentum needs pit stops.');
+      });
+
+      resetBtn.addEventListener('click', () => {
+        initGame(mode);
+        showSpeech('🔄 Fresh start. New growth run.');
+      });
+
+      playAgainBtn.addEventListener('click', () => {
+        endOverlay.classList.remove('sc-show');
+        initGame(mode);
+        startGame();
+      });
+
+      endOverlay.addEventListener('click', e => {
+        if (e.target === endOverlay) {
+          endOverlay.classList.remove('sc-show');
+        }
+      });
+
+      function startGame() {
+        if (running) return;
+        running = true;
+        clearInterval(loopId);
+        clearInterval(countdownInterval);
+
+        const speed = mode === 'donut' ? 160 : mode === 'alphabet' ? 150 : mode === 'countdown' ? 130 : 140;
+        loopId = setInterval(gameLoop, speed);
+
+        if (mode === 'countdown') {
+          timeLeft = 60;
+          timerEl.textContent = timeLeft + 's';
+          countdownInterval = setInterval(() => {
+            timeLeft--;
+            if (timeLeft < 0) timeLeft = 0;
+            timerEl.textContent = timeLeft + 's';
+            if (timeLeft <= 0) {
+              onGameOver('Time ran out. The real world works the same way — delay is expensive.');
+            }
+          }, 1000);
+        }
+
+        showSpeech('▶️ Let’s go. Every move is a marketing decision.');
       }
+
+      // init
       initGame('classic');
     })();
   </script>
