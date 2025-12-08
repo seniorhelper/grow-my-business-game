@@ -4,28 +4,22 @@
   <meta charset="utf-8" />
   <title>Grow My Business Game – SearchConverts</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Play the Grow My Business Game and feel how consistent marketing actions create momentum. Built by SearchConverts to show how psychology, systems, and strategy drive growth." />
-
+  <meta name="description" content="Play the Grow My Business Game and see how consistent marketing actions turn into real momentum, then learn how SearchConverts can build the same engine for your business." />
   <style>
     :root {
       --bg-main: #020617;
       --bg-soft: #020617;
       --bg-card: #020617;
-      --bg-accent: #020617;
+      --bg-accent: #0b1120;
       --text-main: #e5e7eb;
       --text-soft: #9ca3af;
       --brand-green: #22c55e;
-      --brand-green-dark: #15803d;
       --brand-blue: #38bdf8;
-      --brand-magenta: #e879f9;
-      --brand-gold: #facc15;
+      --brand-magenta: #ec4899;
+      --brand-yellow: #facc15;
       --danger-red: #f97373;
       --radius-lg: 20px;
-      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.7);
-      --shadow-card: 0 14px 32px rgba(15, 23, 42, 0.75);
-      --font-size-base: 17px;
-      --console-border: rgba(148, 163, 184, 0.45);
-      --dpad-size: 140px;
+      --shadow-soft: 0 20px 50px rgba(15, 23, 42, 0.85);
     }
 
     * {
@@ -37,12 +31,12 @@
       padding: 0;
       min-height: 100%;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #0b1120, #020617 60%, #000);
+      background: radial-gradient(circle at top, #111827, #020617 65%, #000000);
       color: var(--text-main);
     }
 
     body {
-      font-size: var(--font-size-base);
+      font-size: 16px;
       line-height: 1.6;
     }
 
@@ -58,12 +52,12 @@
     .page-shell {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 16px 56px;
+      padding: 20px 14px 40px;
     }
 
     @media (min-width: 900px) {
       .page-shell {
-        padding-top: 40px;
+        padding-top: 32px;
       }
     }
 
@@ -71,60 +65,56 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      margin-bottom: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.5);
       font-size: 13px;
-      color: #e0f2fe;
-    }
-    .badge-row span:first-child {
-      font-size: 18px;
+      color: #bfdbfe;
+      margin-bottom: 10px;
     }
 
     .hero {
-      margin-bottom: 28px;
-      padding: 22px 18px 24px;
+      margin-bottom: 24px;
+      padding: 20px 16px 22px;
       border-radius: 24px;
       background:
-        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 55%),
-        radial-gradient(circle at top right, rgba(34, 197, 94, 0.16), transparent 55%),
-        #020617;
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.20), transparent 55%),
+        radial-gradient(circle at top right, rgba(34, 197, 94, 0.18), transparent 55%),
+        linear-gradient(135deg, #020617, #020617 60%, #000000);
       box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      border: 1px solid rgba(148, 163, 184, 0.35);
     }
 
     @media (min-width: 900px) {
       .hero {
-        padding: 26px 26px 30px;
+        padding: 24px 24px 26px;
       }
     }
 
     .hero-title {
-      font-size: 2.2rem;
+      font-size: 2rem;
       line-height: 1.1;
-      margin: 0 0 10px;
+      margin: 0 0 8px;
     }
-
     @media (min-width: 900px) {
       .hero-title {
-        font-size: 2.6rem;
+        font-size: 2.4rem;
       }
     }
 
     .hero-lead {
-      margin: 0 0 6px;
-      font-size: 1.03rem;
+      margin: 0 0 4px;
+      font-size: 1rem;
       color: var(--text-soft);
-      max-width: 720px;
+      max-width: 700px;
     }
 
     .hero-sub {
-      margin: 4px 0 16px;
-      font-size: 0.98rem;
+      margin: 6px 0 12px;
+      font-size: 0.96rem;
       color: #e5e7eb;
-      max-width: 720px;
+      max-width: 680px;
     }
 
     .hero-sub strong {
@@ -142,24 +132,24 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none;
       white-space: nowrap;
-      transition: transform 0.08s ease, box-shadow 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
     }
 
     .btn-primary {
       background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #022c22;
-      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.55);
     }
     .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 14px 32px rgba(34, 197, 94, 0.5);
+      box-shadow: 0 14px 30px rgba(34, 197, 94, 0.7);
     }
 
     .btn-secondary {
@@ -170,13 +160,13 @@
     .btn-secondary:hover {
       background: #020617;
       border-color: #e5e7eb;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.9);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 1);
     }
 
     .btn-ghost {
       background: transparent;
       color: #e5e7eb;
-      border-color: rgba(148, 163, 184, 0.6);
+      border-color: rgba(148, 163, 184, 0.45);
     }
     .btn-ghost:hover {
       background: rgba(15, 23, 42, 0.9);
@@ -184,547 +174,346 @@
 
     .btn-pill {
       border-radius: 999px;
-      background: #020617;
-      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.65);
       color: #e5e7eb;
-      padding-inline: 14px;
-      font-size: 0.82rem;
+      padding-inline: 12px;
+      font-size: 0.8rem;
     }
 
-    .btn-full {
-      width: 100%;
-      justify-content: center;
+    .btn-small {
+      padding: 6px 10px;
+      font-size: 0.78rem;
     }
 
-    .strip,
-    .strip-alt {
-      margin: 26px 0;
-      padding: 20px 18px;
+    .strip-game {
+      margin-top: 26px;
+      padding: 18px 14px 20px;
       border-radius: 24px;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      box-shadow: var(--shadow-card);
+      background: radial-gradient(circle at top, #020617, #000000 65%);
+      border: 1px solid rgba(148, 163, 184, 0.42);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
     }
 
-    .strip {
-      background: radial-gradient(circle at top, #020617, #000000 70%);
-    }
-
-    .strip-alt {
-      background:
-        radial-gradient(circle at top left, rgba(56, 189, 248, 0.14), transparent 55%),
-        radial-gradient(circle at top right, rgba(34, 197, 94, 0.16), transparent 55%),
-        #020617;
+    @media (min-width: 900px) {
+      .strip-game {
+        padding: 20px 18px 24px;
+      }
     }
 
     .section-title {
-      font-size: 1.38rem;
-      margin: 0 0 8px;
+      font-size: 1.3rem;
+      margin: 0 0 6px;
     }
 
     .section-lead {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--text-soft);
-      max-width: 760px;
-      margin-bottom: 10px;
+      margin: 0 0 10px;
+      max-width: 720px;
     }
 
-    .pill-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.6);
-      font-size: 0.78rem;
-      color: #e0f2fe;
-      margin-bottom: 6px;
-    }
-
-    .grid-3 {
+    .game-layout {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
-    @media (min-width: 900px) {
-      .grid-3 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .card {
-      background: radial-gradient(circle at top, #020617, #020617 70%, #000);
-      border-radius: 18px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      padding: 14px 14px 16px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.8);
-    }
-
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 1.02rem;
-    }
-
-    .card p {
-      margin: 4px 0;
-      font-size: 0.92rem;
-      color: var(--text-soft);
-    }
-
-    .bullets {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      font-size: 0.9rem;
-      color: var(--text-soft);
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    @media (min-width: 900px) {
-      .two-col {
-        grid-template-columns: 1.1fr 1fr;
-      }
-    }
-
-    .money-card {
-      background: radial-gradient(circle at top, #16a34a, #064e3b);
-      border-radius: 20px;
-      padding: 14px 14px 16px;
-      color: #f0fdf4;
-      box-shadow: 0 14px 32px rgba(22, 163, 74, 0.8);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .money-card p {
-      color: #dcfce7;
-      font-size: 0.88rem;
-    }
-
-    .speech-money {
-      display: inline-flex;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      font-size: 0.82rem;
-      margin-bottom: 6px;
-    }
-
-    .money-floating {
-      position: absolute;
-      right: -10px;
-      bottom: -10px;
-      font-size: 3rem;
-      opacity: 0.3;
-      animation: float-money 3s ease-in-out infinite;
-    }
-
-    @keyframes float-money {
-      0%   { transform: translateY(0); }
-      50%  { transform: translateY(-8px); }
-      100% { transform: translateY(0); }
-    }
-
-    .kids-card {
-      background: radial-gradient(circle at top, #1d4ed8, #0f172a 70%);
-      border-radius: 20px;
-      padding: 14px 14px 16px;
-      border: 1px solid rgba(129, 140, 248, 0.9);
-      box-shadow: 0 14px 32px rgba(59, 130, 246, 0.85);
-    }
-
-    .kids-card p {
-      font-size: 0.88rem;
-      color: #dbeafe;
-    }
-
-    .kids-letters {
-      font-size: 1.6rem;
-      margin-top: 4px;
-    }
-
-    .kids-letters span {
-      display: inline-block;
-      margin-right: 4px;
-      animation: bounce-letter 2.2s ease-in-out infinite;
-    }
-
-    .kids-letters span:nth-child(2) { animation-delay: 0.1s; }
-    .kids-letters span:nth-child(3) { animation-delay: 0.2s; }
-    .kids-letters span:nth-child(4) { animation-delay: 0.3s; }
-    .kids-letters span:nth-child(5) { animation-delay: 0.4s; }
-
-    @keyframes bounce-letter {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-6px); }
-    }
-
-    .final-strip {
-      margin-top: 26px;
-      padding: 20px 18px 22px;
-      border-radius: 24px;
-      background: radial-gradient(circle at top, #18181b, #020617);
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      text-align: center;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .final-strip h2 {
-      margin: 0 0 8px;
-      font-size: 1.5rem;
-    }
-
-    .final-strip p {
-      margin: 4px 0;
-      color: var(--text-soft);
-      font-size: 0.95rem;
-    }
-
-    /* GAME SECTION -------------------------------------------------------- */
-
-    .strip-game {
-      margin-top: 30px;
-      padding: 20px 16px 22px;
-      border-radius: 24px;
-      background:
-        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 55%),
-        radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.25), transparent 55%),
-        #020617;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.95);
-    }
-
-    .game-shell {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-      gap: 18px;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 16px;
       align-items: flex-start;
-      margin-top: 10px;
     }
 
     @media (max-width: 900px) {
-      .game-shell {
+      .game-layout {
         grid-template-columns: minmax(0, 1fr);
       }
     }
 
-    .game-console-wrap {
+    .console {
       background:
-        radial-gradient(circle at top left, rgba(148, 163, 184, 0.18), transparent 55%),
-        radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.22), transparent 55%),
-        #020617;
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 55%),
+        radial-gradient(circle at top right, rgba(236, 72, 153, 0.18), transparent 55%),
+        linear-gradient(145deg, #020617, #020617 60%, #000000);
       border-radius: 28px;
-      border: 1px solid var(--console-border);
-      padding: 16px 16px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 14px 14px 18px;
       box-shadow: var(--shadow-soft);
       position: relative;
       overflow: hidden;
     }
 
-    .game-topbar {
-      position: relative;
+    .console-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
-      z-index: 2;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
     }
 
-    .game-logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
+    .logo-chip {
+      width: 44px;
+      height: 44px;
       border-radius: 16px;
       background:
-        conic-gradient(from 220deg,
-          #22c55e,
-          #38bdf8,
-          #f97316,
-          #e879f9,
-          #22c55e);
-      color: #020617;
-      font-weight: 800;
-      font-size: 0.88rem;
-      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.7);
-      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.8);
+        radial-gradient(circle at top, #22c55e, #15803d);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #022c22;
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.7);
     }
 
-    .game-logo span:nth-child(2) {
-      font-size: 0.78rem;
-    }
-
-    .game-status {
+    .status-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+      gap: 6px;
       justify-content: flex-end;
       font-size: 0.76rem;
     }
 
-    .game-status-pill {
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       padding: 4px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(15, 23, 42, 0.98);
       border: 1px solid rgba(148, 163, 184, 0.6);
       color: #e5e7eb;
     }
 
-    .game-status-pill strong {
-      color: #a5b4fc;
+    .status-pill strong {
+      color: #e0f2fe;
     }
 
-    .timer-pill {
-      border-color: rgba(248, 113, 113, 0.8);
+    .status-pill.timer {
+      border-color: rgba(248, 113, 113, 0.9);
       color: #fecaca;
     }
 
-    .health-bar-wrap {
-      margin-top: 8px;
+    .health-wrap {
       margin-bottom: 8px;
-      position: relative;
-      z-index: 2;
+      margin-top: 4px;
     }
 
-    .health-label-row {
+    .health-labels {
       display: flex;
       justify-content: space-between;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-soft);
       margin-bottom: 4px;
     }
 
     .health-bar {
       position: relative;
-      height: 11px;
+      height: 10px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(51, 65, 85, 0.95);
       overflow: hidden;
-      border: 1px solid rgba(51, 65, 85, 0.9);
     }
 
-    .health-bar-fill {
+    .health-fill {
       position: absolute;
       inset: 0;
       width: 5%;
       border-radius: inherit;
       background: linear-gradient(90deg, #f97373, #facc15, #22c55e);
-      box-shadow: 0 0 14px rgba(34, 197, 94, 0.7);
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.7);
       transition: width 0.25s ease-out;
     }
 
-    .game-screen-wrap {
-      margin-top: 10px;
+    .screen-wrapper {
       position: relative;
-      z-index: 2;
-    }
-
-    .game-shell-outer {
-      position: relative;
-      padding: 10px 10px 80px; /* extra bottom padding for attached keypad */
-      border-radius: 26px;
-      background: radial-gradient(circle at top, #020617, #020617 65%, #000000);
-      border: 1px solid rgba(51, 65, 85, 0.95);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.95);
-      overflow: visible;
-    }
-
-    .game-shell-outer::before {
-      /* tiny “antenna” bump */
-      content: "";
-      position: absolute;
-      top: -22px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 72px;
-      height: 16px;
-      border-radius: 999px;
-      background: radial-gradient(circle at top, #1e293b, #020617);
-      border: 1px solid rgba(148, 163, 184, 0.7);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.9);
-    }
-
-    .game-screen-inner {
+      margin-top: 8px;
+      border-radius: 24px;
+      padding: 10px;
       background:
-        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 55%),
-        radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.18), transparent 55%),
-        #020617;
-      border-radius: 18px;
-      padding: 6px;
-      border: 1px solid rgba(51, 65, 85, 0.9);
-      position: relative;
+        radial-gradient(circle at top, #020617, #000000 65%);
+      border: 1px solid rgba(51, 65, 85, 0.95);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.9);
       overflow: hidden;
     }
 
-    .snake-canvas {
+    .grid-border {
+      position: absolute;
+      inset: 10px;
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      pointer-events: none;
+    }
+
+    canvas#snakeCanvas {
       display: block;
       width: 100%;
       height: auto;
       max-width: 430px;
       margin: 0 auto;
+      border-radius: 18px;
       background: #020617;
-      border-radius: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.5);
     }
 
-    /* Speech / psychology bubble – off to SIDE, not blocking screen */
     .speech-bubble {
       position: absolute;
-      top: 12px;
-      right: -4px;
-      transform: translateX(100%);
-      min-width: 190px;
-      max-width: 260px;
-      padding: 8px 10px;
+      top: 14px;
+      right: 18px;
+      max-width: 220px;
+      padding: 7px 10px;
       border-radius: 14px;
-      background: #f9fafb;
-      border: 1px solid rgba(15, 23, 42, 0.16);
-      color: #111827;
+      background: #ffffff;
+      color: #020617;
       font-size: 0.8rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.85);
       opacity: 0;
+      transform: translateX(24px);
+      transition: opacity 0.18s ease-out, transform 0.18s ease-out;
       pointer-events: none;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.95);
-      z-index: 25;
-      transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+      z-index: 5;
     }
 
     .speech-bubble.visible {
       opacity: 1;
-      transform: translateX(96%);
+      transform: translateX(0);
     }
 
-    .speech-bubble::before {
-      content: "";
-      position: absolute;
-      top: 16px;
-      left: -7px;
-      border-width: 7px 7px 7px 0;
-      border-style: solid;
-      border-color: transparent #f9fafb transparent transparent;
-    }
-
-    .level-badge {
+    .level-pop {
       position: absolute;
       bottom: 14px;
-      left: -4px;
-      transform: translateX(-100%);
-      padding: 6px 10px;
+      left: 16px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: #fef3c7;
-      border: 1px solid #fde68a;
-      color: #92400e;
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+      color: #022c22;
       font-size: 0.8rem;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.9);
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(22, 163, 74, 0.85);
       opacity: 0;
-      pointer-events: none;
+      transform: translateY(18px);
       transition: opacity 0.18s ease-out, transform 0.18s ease-out;
-      z-index: 25;
+      pointer-events: none;
+      z-index: 5;
     }
 
-    .level-badge.visible {
+    .level-pop.visible {
       opacity: 1;
-      transform: translateX(-94%);
+      transform: translateY(0);
     }
 
-    /* Attached DRAGGABLE keypad (no gap between screen and controls) */
+    /* CONTROLLER DOCK (Boombox-style) */
 
-    .dpad-dock {
+    .controller-dock {
       position: absolute;
       left: 50%;
-      bottom: 8px;
+      bottom: 10px;
       transform: translateX(-50%);
-      width: 100%;
-      max-width: 430px;
+      width: 260px;
+      max-width: 90%;
+      border-radius: 18px;
+      background:
+        linear-gradient(145deg, #020617, #0b1120);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      box-shadow: 0 16px 30px rgba(0,0,0,0.95);
+      padding: 6px 10px 10px;
+      cursor: grab;
+      touch-action: none;
+      z-index: 10;
+    }
+
+    .controller-dock.dragging {
+      cursor: grabbing;
+      box-shadow: 0 20px 36px rgba(56, 189, 248, 0.65);
+      border-color: rgba(56, 189, 248, 0.9);
+    }
+
+    .dock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .dock-title {
+      font-size: 0.73rem;
+      color: #e5e7eb;
       display: flex;
       align-items: center;
-      justify-content: center;
-      pointer-events: none; /* children re-enable */
+      gap: 4px;
+    }
+
+    .dock-title span.icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top, #22c55e, #16a34a);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
+    }
+
+    .dock-toggle-row {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .mini-toggle {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.75);
+      padding: 2px 6px;
+      font-size: 0.68rem;
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+      cursor: pointer;
+    }
+
+    .mini-toggle.active {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border-color: transparent;
+      color: #022c22;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.85);
+    }
+
+    .dock-body {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 6px;
+      align-items: center;
     }
 
     .dpad-shell {
       position: relative;
-      pointer-events: auto;
-      width: var(--dpad-size);
-      height: var(--dpad-size);
-      border-radius: 28px;
+      border-radius: 18px;
+      padding: 6px;
       background:
-        linear-gradient(145deg, #020617, #020617 60%, #000),
-        radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 60%);
+        radial-gradient(circle at top left, #111827, #020617 70%);
       border: 1px solid rgba(148, 163, 184, 0.6);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.95);
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    .dpad-grid {
       display: grid;
-      place-items: center;
-      touch-action: none;
-      cursor: grab;
-    }
-
-    .dpad-shell.boombox {
-      background:
-        linear-gradient(135deg, #111827, #020617 60%, #000),
-        radial-gradient(circle at top, rgba(251, 191, 36, 0.22), transparent 60%);
-      border: 1px solid rgba(251, 191, 36, 0.9);
-      box-shadow: 0 14px 34px rgba(251, 191, 36, 0.7);
-    }
-
-    .dpad-shell:active {
-      cursor: grabbing;
-    }
-
-    .dpad-face {
-      position: relative;
-      width: 78%;
-      height: 78%;
-      border-radius: 22px;
-      background:
-        radial-gradient(circle at top, #020617, #000 70%),
-        repeating-linear-gradient(
-          90deg,
-          rgba(31, 41, 55, 0.7),
-          rgba(31, 41, 55, 0.7) 1px,
-          rgba(15, 23, 42, 0.9) 5px,
-          rgba(15, 23, 42, 0.9) 9px
-        );
-      border: 1px solid rgba(148, 163, 184, 0.6);
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      grid-template-rows: 1fr 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
       gap: 4px;
-      padding: 4px;
     }
 
     .dpad-btn {
-      border-radius: 14px;
-      background: radial-gradient(circle at top, #111827, #020617);
-      border: 1px solid rgba(148, 163, 184, 0.4);
+      border-radius: 10px;
+      background: radial-gradient(circle at top, #1f2937, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.6);
       color: #e5e7eb;
-      font-size: 1.1rem;
-      cursor: pointer;
+      font-size: 1.05rem;
       display: grid;
       place-items: center;
       padding: 0;
-      transition: background 0.1s ease, transform 0.06s ease, box-shadow 0.1s ease;
+      cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.12s ease, background 0.12s ease;
     }
 
     .dpad-btn:hover {
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.9);
       background: #111827;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.9);
     }
 
     .dpad-btn:active {
       transform: translateY(1px);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.9);
     }
 
     .dpad-up    { grid-area: 1 / 2; }
@@ -732,314 +521,236 @@
     .dpad-right { grid-area: 2 / 3; }
     .dpad-down  { grid-area: 3 / 2; }
 
-    .dpad-center {
-      grid-area: 2 / 2;
-      border-radius: 999px;
-      background:
-        radial-gradient(circle at top, #22c55e, #166534);
-      border: 1px solid rgba(74, 222, 128, 0.9);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #022c22;
-    }
-
-    .dpad-center span {
-      transform: translateY(1px);
-    }
-
-    .dpad-label-row {
-      position: absolute;
-      bottom: -18px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.72rem;
+    .dock-info {
+      font-size: 0.68rem;
       color: var(--text-soft);
-      text-align: center;
-      white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
-    .dpad-handle {
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 58px;
-      height: 10px;
+    .dock-level {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .dock-meter {
+      height: 6px;
       border-radius: 999px;
-      background: radial-gradient(circle at top, #e5e7eb, #9ca3af);
-      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      overflow: hidden;
     }
 
-    /* Control strips (above the screen) */
+    .dock-meter-fill {
+      width: 40%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #22c55e, #38bdf8);
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
+    }
 
-    .controls-panel {
-      margin-top: 10px;
-      position: relative;
-      z-index: 2;
+    .dock-hint {
+      font-size: 0.66rem;
+    }
+
+    .dock-hint span {
+      color: #ffe4e6;
     }
 
     .controls-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 14px;
+      gap: 8px;
+      margin-top: 12px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
     }
 
-    .control-group {
+    .mode-group,
+    .diff-group {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      min-width: 150px;
+      min-width: 180px;
       flex: 1;
     }
 
-    .control-group label {
+    .group-label {
       font-size: 0.78rem;
       color: var(--text-soft);
     }
 
-    .mode-toggle {
+    .mode-buttons,
+    .diff-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 4px;
     }
 
-    .btn-toggle {
-      padding: 5px 9px;
-      font-size: 0.78rem;
+    .btn-chip {
+      padding: 4px 9px;
       border-radius: 999px;
       border: 1px solid rgba(148, 163, 184, 0.7);
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(15, 23, 42, 0.95);
       color: #e5e7eb;
-      cursor: pointer;
-      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.06s;
-    }
-
-    .btn-toggle.active {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #022c22;
-      border-color: transparent;
-      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.5);
-    }
-
-    .btn-toggle.magic-mode {
-      background: linear-gradient(135deg, #e879f9, #6366f1);
-      border-color: transparent;
-      color: #020617;
-    }
-    .btn-toggle.magic-mode.active {
-      background: linear-gradient(135deg, #f97316, #facc15);
-      color: #111827;
-    }
-
-    .select-wrap {
-      position: relative;
-      display: inline-block;
-    }
-
-    .select {
-      appearance: none;
-      background: rgba(15, 23, 42, 0.96);
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.7);
-      padding: 5px 26px 5px 9px;
-      font-size: 0.8rem;
-      color: #e5e7eb;
-      outline: none;
-      min-width: 130px;
-    }
-
-    .select-wrap::after {
-      content: "▾";
-      position: absolute;
-      right: 9px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      font-size: 0.72rem;
-      color: #9ca3af;
-    }
-
-    .switch-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       font-size: 0.78rem;
-      color: var(--text-soft);
-    }
-
-    .lever-switch {
-      position: relative;
-      width: 32px;
-      height: 16px;
-      border-radius: 999px;
-      background: #0f172a;
-      border: 1px solid rgba(148, 163, 184, 0.7);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      padding-inline: 2px;
     }
 
-    .lever-knob {
-      width: 14px;
-      height: 14px;
-      border-radius: 999px;
-      background: radial-gradient(circle at top, #e5e7eb, #9ca3af);
-      transform: translateX(0);
-      transition: transform 0.12s ease-out;
+    .btn-chip.active {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #e0f2fe;
+      border-color: transparent;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.9);
     }
 
-    .lever-switch.on {
-      background: linear-gradient(90deg, #22c55e, #4ade80);
-      border-color: rgba(74, 222, 128, 0.95);
+    .btn-chip.magic {
+      border-color: rgba(236, 72, 153, 0.9);
+      color: #f9a8d4;
     }
-    .lever-switch.on .lever-knob {
-      transform: translateX(14px);
-    }
-
-    .transport-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 6px;
-      margin-bottom: 6px;
+    .btn-chip.magic.active {
+      background: linear-gradient(135deg, #ec4899, #a855f7);
+      color: #1f2937;
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.95);
     }
 
     .transport-buttons {
-      display: inline-flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .kids-name-row {
+      margin-top: 10px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      align-items: center;
-      font-size: 0.78rem;
     }
 
-    .kids-name-row input {
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.7);
-      background: rgba(15, 23, 42, 0.96);
-      color: #e5e7eb;
-      padding: 4px 9px;
-      font-size: 0.8rem;
-      outline: none;
-      min-width: 120px;
+    .transport-buttons .btn {
+      font-size: 0.82rem;
+      padding-inline: 12px;
     }
 
-    .kids-name-row input::placeholder {
-      color: #6b7280;
-    }
-
-    /* Growth dashboard side panel -------------------------------------------- */
-
-    .growth-panel {
+    .side-panel {
       background:
-        radial-gradient(circle at top, rgba(56, 189, 248, 0.18), transparent 55%),
-        #020617;
+        linear-gradient(145deg, #020617, #020617 60%, #000000);
       border-radius: 24px;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: 14px 14px 16px;
-      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 12px 12px 14px;
+      box-shadow: var(--shadow-soft);
     }
 
-    .growth-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .growth-header h3 {
-      margin: 0;
+    .side-panel h3 {
+      margin: 0 0 4px;
       font-size: 1.02rem;
     }
 
-    .growth-sub {
+    .panel-sub {
       font-size: 0.82rem;
       color: var(--text-soft);
-      margin: 2px 0 8px;
+      margin: 0 0 8px;
     }
 
-    .growth-main-row {
+    .score-row {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-top: 4px;
+      color: var(--text-soft);
     }
 
-    .growth-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 16px;
-      background: radial-gradient(circle at top, #f97316, #c2410c);
-      display: grid;
-      place-items: center;
-      font-size: 1.4rem;
-      box-shadow: 0 10px 22px rgba(248, 113, 113, 0.6);
+    .score-row strong {
+      color: #e5e7eb;
     }
 
-    .growth-stage {
-      font-size: 0.9rem;
+    .lead-meter {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .lead-meter span {
+      font-size: 1.05rem;
+    }
+
+    .kids-config {
+      margin-top: 10px;
+      padding: 6px 8px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.15), rgba(79, 70, 229, 0.4));
+      border: 1px solid rgba(129, 140, 248, 0.9);
+      color: #e0f2fe;
+      font-size: 0.78rem;
+    }
+
+    .kids-config label {
       font-weight: 600;
+      font-size: 0.78rem;
+      display: block;
+      margin-bottom: 4px;
     }
 
-    .growth-desc {
+    .kids-input-row {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      margin-bottom: 4px;
+      margin-top: 2px;
+    }
+
+    .kids-input-row input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(191, 219, 254, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+      font-size: 0.8rem;
+      padding: 4px 9px;
+      outline: none;
+    }
+
+    .kids-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(219, 234, 254, 0.9);
+      font-size: 0.72rem;
+      margin-top: 4px;
+    }
+
+    .kids-pill span {
+      font-size: 0.9rem;
+    }
+
+    .kids-words {
+      margin-top: 4px;
+      font-size: 0.7rem;
+      color: #e0f2fe;
+    }
+
+    .kids-words strong {
+      color: #fef3c7;
+    }
+
+    .note-bar {
+      margin-top: 10px;
       font-size: 0.8rem;
       color: var(--text-soft);
     }
 
-    .growth-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      margin-top: 6px;
-      color: var(--text-soft);
+    .note-bar strong {
+      color: #facc15;
     }
 
-    .customers-span {
-      font-size: 1.1rem;
-    }
-
-    .growth-note {
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      margin-top: 8px;
-    }
-
-    .growth-tips {
-      margin-top: 10px;
-      padding: 8px 10px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px dashed rgba(148, 163, 184, 0.6);
-      font-size: 0.78rem;
-      color: #e5e7eb;
-    }
-
-    .growth-tips strong {
-      color: #bfdbfe;
-    }
-
-    /* Modals --------------------------------------------------------------- */
+    /* MODALS */
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.86);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 9999;
+      z-index: 999;
     }
 
     .modal-backdrop.visible {
@@ -1047,606 +758,296 @@
     }
 
     .modal {
-      background: radial-gradient(circle at top, #020617, #020617);
+      background: radial-gradient(circle at top, #020617, #000000);
       border-radius: 24px;
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      padding: 18px 18px 18px;
-      max-width: 460px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 16px 16px 18px;
+      max-width: 420px;
       margin: 0 16px;
       box-shadow: var(--shadow-soft);
       position: relative;
+      color: #e5e7eb;
+      font-size: 0.9rem;
     }
 
     .modal h2 {
-      margin: 0 0 8px;
-      font-size: 1.3rem;
+      margin: 4px 0 8px;
+      font-size: 1.2rem;
     }
 
     .modal p {
-      font-size: 0.9rem;
-      color: var(--text-soft);
       margin: 4px 0;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 8px;
-      right: 10px;
-      background: transparent;
-      border: none;
-      color: #9ca3af;
-      cursor: pointer;
-      font-size: 1.1rem;
+      color: var(--text-soft);
     }
 
     .modal-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      border: 1px solid rgba(248, 250, 252, 0.5);
-      background: rgba(15, 23, 42, 0.9);
-      font-size: 0.78rem;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      font-size: 0.76rem;
       color: #e5e7eb;
-      margin-bottom: 6px;
     }
 
-    /* Scroll animation helpers --------------------------------------------- */
-
-    .js-animate {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    .modal-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      font-size: 1.1rem;
+      cursor: pointer;
     }
 
-    .js-animate.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    /* RESPONSIVE */
 
-    .js-animate.slide-left {
-      transform: translateX(18px);
-    }
-    .js-animate.slide-right {
-      transform: translateX(-18px);
-    }
-
-    .js-animate.visible.slide-left,
-    .js-animate.visible.slide-right {
-      transform: translateX(0);
-    }
-
-    /* Responsive tweaks ---------------------------------------------------- */
-
-    @media (max-width: 720px) {
+    @media (max-width: 640px) {
       .hero {
-        padding: 18px 14px 20px;
-      }
-      .strip,
-      .strip-alt,
-      .strip-game {
         padding-inline: 14px;
       }
-      .game-shell-outer {
-        padding-bottom: 90px;
+      .strip-game {
+        padding-inline: 12px;
       }
-      .dpad-label-row {
-        display: none;
+      .console {
+        padding-inline: 10px;
+      }
+      .controller-dock {
+        width: 220px;
+      }
+      canvas#snakeCanvas {
+        max-width: 360px;
+      }
+      .speech-bubble {
+        max-width: 180px;
+        font-size: 0.76rem;
       }
     }
-
   </style>
 </head>
 <body>
 <div class="page-shell">
 
-  <!-- HERO -->
-  <div class="hero js-animate">
+  <header class="hero">
     <div class="badge-row">
       <span>🧠</span>
       <span>Interactive marketing psychology demo · Built by SearchConverts</span>
     </div>
     <h1 class="hero-title">Growth isn’t luck. It’s behavior, strategy & momentum.</h1>
     <p class="hero-lead">
-      Most business owners feel like growth is random — a good month here, a dry spell there.
-      But real growth follows patterns. It rewards consistent action, smart strategy, and the right mix of
-      channels working together.
+      This retro-inspired <strong>Grow My Business Game</strong> shows how small, repeatable moves
+      compound into real-world revenue — using the same psychology we plug into your marketing.
     </p>
     <p class="hero-sub">
-      This <strong>retro-inspired Grow My Business Game</strong> uses game psychology
-      to show how small, repeatable moves compound into real-world revenue.
-      Then we show you how we can plug the same brain science into your marketing.
+      Play a few rounds, feel the momentum, then imagine this kind of interactive experience
+      sitting on your own website, quietly turning visitors into leads.
     </p>
     <div class="hero-cta-row">
       <a href="tel:17207128615" class="btn btn-primary">Talk strategy · 720-712-8615</a>
-      <a href="#game-section" class="btn btn-secondary">Play the game ↓</a>
-      <button type="button" id="scrollPsychology" class="btn btn-ghost">
-        Why this works psychologically
-      </button>
+      <a href="#game" class="btn btn-secondary">Play the game ↓</a>
     </div>
-  </div>
+  </header>
 
-  <!-- PSYCHOLOGY SECTION -->
-  <div id="psychology" class="strip js-animate slide-left">
-    <div class="pill-label">
-      <span>🎯</span><span>Marketing psychology in plain English</span>
-    </div>
-    <h2 class="section-title">The psychology behind this game (and your marketing)</h2>
-    <p class="section-lead">
-      We didn’t rebuild Snake just for nostalgia. We built it to mirror the same mental loops
-      that make people click ads, binge content, and choose one brand over another.
-    </p>
-    <div class="grid-3">
-      <div class="card">
-        <h3>1. Reward loops</h3>
-        <p>Each “bite” of food gives you a tiny win. The brain releases a small hit of dopamine and says
-          <em>“do that again.”</em></p>
-        <ul class="bullets">
-          <li>In the game: scores, levels, funny messages.</li>
-          <li>In marketing: reviews, replies, quick wins, booked calls.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>2. Visible progress</h3>
-        <p>People stay engaged when they can see momentum building — a bar filling, a meter rising, a score climbing.</p>
-        <ul class="bullets">
-          <li>In the game: your snake and health bar grow.</li>
-          <li>In marketing: dashboards, leaderboards, sales trackers.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>3. Challenge vs. control</h3>
-        <p>The game gets harder as you grow. That tension keeps it interesting — as long as you still feel in control.</p>
-        <ul class="bullets">
-          <li>In the game: tighter turns, more obstacles, countdowns.</li>
-          <li>In marketing: better targeting, better offers, better systems.</li>
-        </ul>
-      </div>
-    </div>
-    <p style="margin-top:10px;font-size:0.92rem;color:var(--text-soft);">
-      We can engineer these same patterns into your <strong>website, ads, funnels, and emails</strong>
-      so people don’t just notice you — they stick, remember, and act.
-    </p>
-  </div>
-
-  <!-- OLD VS MODERN -->
-  <div class="strip-alt js-animate slide-right">
-    <h2 class="section-title">Old marketing vs. modern growth systems</h2>
-    <p class="section-lead">
-      If your marketing still feels like guesswork, you’re probably stuck in the “old” column.
-      Our job is to move you into the modern growth column — and keep you there.
-    </p>
-    <div class="grid-3">
-      <div class="card">
-        <h3>Old model</h3>
-        <ul class="bullets">
-          <li>Random promotions and “hope marketing”</li>
-          <li>“Build it and hope they come” websites</li>
-          <li>No real follow-up or nurturing</li>
-          <li>Relying on word-of-mouth only</li>
-          <li>Generic, forgettable messaging</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Modern growth engine</h3>
-        <ul class="bullets">
-          <li>Unified system across search, content &amp; social</li>
-          <li>Websites built as 24/7 salespeople</li>
-          <li>Automated follow-up and lead nurturing</li>
-          <li>SEO + AIO + psychology working together</li>
-          <li>Clear positioning that attracts the right people</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Your momentum</h3>
-        <ul class="bullets">
-          <li>More of the <em>right</em> leads, not just more clicks</li>
-          <li>Higher conversion from traffic you already get</li>
-          <li>Better retention and repeat business</li>
-          <li>Compounding results month after month</li>
-          <li>A growth engine you actually understand</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- GAME SECTION -->
-  <div id="game-section" class="strip-game js-animate">
-    <div class="pill-label">
-      <span>🎮</span><span>Interactive demo · Play with your marketing</span>
-    </div>
+  <section id="game" class="strip-game">
     <h2 class="section-title">Play the Grow My Business Game</h2>
     <p class="section-lead">
-      Use the controls to move your “marketing snake.” Different modes show different
-      growth realities — from classic nostalgia, to marketing growth, to donut chaos,
-      to a countdown that feels like the “end-of-career” timer, to kids and magic modes.
+      Use the controller to move your “marketing snake.” Different modes tell different stories:
+      slow-and-steady growth, donut-chasing chaos, end-of-career timer, kids ABC mode, and even Magic Mode.
     </p>
 
-    <div class="game-shell">
-      <!-- LEFT: CONSOLE -->
-      <div class="game-console-wrap">
-        <div class="game-topbar">
-          <div class="game-logo">
-            <span>SC</span>
-          </div>
-          <div class="game-status">
-            <div class="game-status-pill">
-              Mode: <strong id="modeLabel">Classic</strong>
+    <div class="game-layout">
+      <!-- CONSOLE -->
+      <div class="console">
+        <div class="console-top">
+          <div class="logo-chip">SC</div>
+          <div class="status-row">
+            <div class="status-pill">
+              Mode: <strong id="modeLabel">Growth Mode</strong>
             </div>
-            <div class="game-status-pill">
+            <div class="status-pill">
               Score: <strong id="scoreLabel">0</strong>
             </div>
-            <div class="game-status-pill timer-pill" id="timerPill" style="display:none;">
+            <div class="status-pill timer" id="timerPill" style="display:none;">
               Time left: <strong id="timerLabel">60s</strong>
             </div>
           </div>
         </div>
 
-        <div class="health-bar-wrap">
-          <div class="health-label-row">
+        <div class="health-wrap">
+          <div class="health-labels">
             <span>Business health</span>
-            <span id="healthTagline" style="font-size:0.75rem;color:#fecaca;">Struggling</span>
+            <span id="healthTagline">Just getting started</span>
           </div>
           <div class="health-bar">
-            <div class="health-bar-fill" id="healthFill"></div>
+            <div class="health-fill" id="healthFill"></div>
           </div>
         </div>
 
-        <!-- Controls ABOVE screen -->
-        <div class="controls-panel">
-          <div class="controls-row">
-            <div class="control-group">
-              <label>Game mode</label>
-              <div class="mode-toggle">
-                <button type="button" class="btn-toggle active" data-mode="classic">Classic</button>
-                <button type="button" class="btn-toggle" data-mode="growth">Growth</button>
-                <button type="button" class="btn-toggle" data-mode="donut">Donut Attack</button>
-                <button type="button" class="btn-toggle" data-mode="countdown">End-of-Career</button>
-                <button type="button" class="btn-toggle" data-mode="kids">Kids</button>
-                <button type="button" class="btn-toggle magic-mode" data-mode="magic">Magic ✨</button>
+        <div class="screen-wrapper" id="screenWrapper">
+          <div class="grid-border"></div>
+          <canvas id="snakeCanvas" width="400" height="400"></canvas>
+          <div id="speechBubble" class="speech-bubble"></div>
+          <div id="levelPop" class="level-pop">LEVEL UP</div>
+
+          <!-- BOOMBOX CONTROLLER (draggable) -->
+          <div id="controllerDock" class="controller-dock">
+            <div class="dock-header">
+              <div class="dock-title">
+                <span class="icon"></span>
+                <span>Boombox controller</span>
+              </div>
+              <div class="dock-toggle-row">
+                <button type="button" id="dockSizeSmall" class="mini-toggle">S</button>
+                <button type="button" id="dockSizeMedium" class="mini-toggle active">M</button>
+                <button type="button" id="dockSizeLarge" class="mini-toggle">L</button>
               </div>
             </div>
-          </div>
-
-          <div class="controls-row">
-            <div class="control-group">
-              <label>Difficulty</label>
-              <div class="select-wrap">
-                <select id="difficultySelect" class="select">
-                  <option value="easy">Easy</option>
-                  <option value="medium" selected>Medium</option>
-                  <option value="hard">Hard</option>
-                </select>
-              </div>
-            </div>
-            <div class="control-group">
-              <label>Keypad size &amp; style</label>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                <div class="select-wrap">
-                  <select id="padSizeSelect" class="select">
-                    <option value="small">Small</option>
-                    <option value="medium" selected>Medium</option>
-                    <option value="xl">XL</option>
-                  </select>
-                </div>
-                <div class="select-wrap">
-                  <select id="padStyleSelect" class="select">
-                    <option value="classic" selected>Classic</option>
-                    <option value="boombox">Boombox</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="controls-row">
-            <div class="control-group">
-              <label>Sound &amp; device view</label>
-              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-                <div class="switch-row">
-                  <span>Sound</span>
-                  <div id="soundSwitch" class="lever-switch on">
-                    <div class="lever-knob"></div>
-                  </div>
-                </div>
-                <div class="switch-row">
-                  <span>Device</span>
-                  <div class="select-wrap">
-                    <select id="deviceSelect" class="select">
-                      <option value="auto" selected>Auto</option>
-                      <option value="desktop">Desktop</option>
-                      <option value="tablet">Tablet</option>
-                      <option value="mobile">Mobile</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="control-group">
-              <label>Kids / name fun</label>
-              <div class="kids-name-row">
-                <input id="kidNameInput" type="text" maxlength="16" placeholder="Kid’s name (optional)" />
-                <button type="button" id="applyKidName" class="btn btn-pill" style="padding:4px 10px;font-size:0.78rem;">
-                  Use name
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="transport-row">
-            <div class="transport-buttons">
-              <button type="button" id="startBtn" class="btn btn-primary" style="padding-inline:16px;">Start</button>
-              <button type="button" id="pauseBtn" class="btn btn-secondary">Pause</button>
-              <button type="button" id="resetBtn" class="btn btn-ghost">Reset</button>
-            </div>
-            <div style="font-size:0.74rem;color:var(--text-soft);text-align:right;">
-              Arrow keys or drag/tap the pad to steer.<br/>
-              Hit 20+ in Growth to “win” the game.
-            </div>
-          </div>
-        </div>
-
-        <!-- SCREEN + KEYPAD BLOCK (attached) -->
-        <div class="game-screen-wrap">
-          <div class="game-shell-outer" id="consoleShell">
-            <div class="game-screen-inner">
-              <canvas id="snakeCanvas" class="snake-canvas" width="360" height="360"></canvas>
-              <div id="speechBubble" class="speech-bubble"></div>
-              <div id="levelBadge" class="level-badge">Level up!</div>
-            </div>
-
-            <!-- DRAGGABLE DPAD DOCKED DIRECTLY UNDER SCREEN -->
-            <div class="dpad-dock" id="dpadDock">
-              <div class="dpad-shell" id="dpadShell">
-                <div class="dpad-handle"></div>
-                <div class="dpad-face">
+            <div class="dock-body">
+              <div class="dpad-shell">
+                <div class="dpad-grid">
                   <button class="dpad-btn dpad-up" data-dir="up">▲</button>
                   <button class="dpad-btn dpad-left" data-dir="left">◀</button>
                   <button class="dpad-btn dpad-right" data-dir="right">▶</button>
                   <button class="dpad-btn dpad-down" data-dir="down">▼</button>
-                  <button class="dpad-btn dpad-center" type="button" id="centerBoost"><span>boost</span></button>
                 </div>
-                <div class="dpad-label-row">Drag me · Boombox pad</div>
+              </div>
+              <div class="dock-info">
+                <div class="dock-level">
+                  Momentum meter
+                </div>
+                <div class="dock-meter">
+                  <div id="dockMeterFill" class="dock-meter-fill"></div>
+                </div>
+                <div class="dock-hint">
+                  Drag this <span>🎚️</span> closer to the playfield on mobile.
+                </div>
+                <div style="font-size:0.66rem;color:#facc15;">
+                  Tip: arrow keys also work on desktop.
+                </div>
               </div>
             </div>
-
           </div>
+        </div>
+
+        <!-- MODE / DIFFICULTY / TRANSPORT -->
+        <div class="controls-row">
+          <div class="mode-group">
+            <div class="group-label">Game mode</div>
+            <div class="mode-buttons">
+              <button type="button" class="btn-chip" data-mode="classic">Classic</button>
+              <button type="button" class="btn-chip active" data-mode="growth">Growth</button>
+              <button type="button" class="btn-chip" data-mode="donut">Donuts</button>
+              <button type="button" class="btn-chip" data-mode="countdown">Timer</button>
+              <button type="button" class="btn-chip" data-mode="kids">Kids</button>
+              <button type="button" class="btn-chip magic" data-mode="magic">Magic</button>
+            </div>
+          </div>
+          <div class="diff-group">
+            <div class="group-label">Speed</div>
+            <div class="diff-buttons">
+              <button type="button" class="btn-chip" data-diff="easy">Easy</button>
+              <button type="button" class="btn-chip active" data-diff="medium">Medium</button>
+              <button type="button" class="btn-chip" data-diff="hard">Hard</button>
+            </div>
+            <div style="margin-top:4px;font-size:0.74rem;color:var(--text-soft);">
+              Kids mode automatically plays a little slower.
+            </div>
+          </div>
+        </div>
+
+        <div class="transport-buttons">
+          <button type="button" id="startBtn" class="btn btn-primary btn-small">Start</button>
+          <button type="button" id="pauseBtn" class="btn btn-secondary btn-small">Pause</button>
+          <button type="button" id="resetBtn" class="btn btn-ghost btn-small">Reset</button>
+          <button type="button" id="soundToggle" class="btn btn-pill btn-small">Sound: On</button>
         </div>
       </div>
 
-      <!-- RIGHT: GROWTH DASHBOARD -->
-      <aside class="growth-panel js-animate slide-right">
-        <div class="growth-header">
-          <h3>Business Growth Dashboard</h3>
-          <div class="pill-label" style="margin-bottom:0;">
-            <span>📊</span><span>Live marketing metaphor</span>
-          </div>
-        </div>
-        <p class="growth-sub">
-          As your score climbs, your “business” grows through stages — from invisible
-          to unforgettable. Watch the icon, customers, and momentum change as you play.
+      <!-- SIDE PANEL -->
+      <aside class="side-panel">
+        <h3>Business Growth Dashboard</h3>
+        <p class="panel-sub">
+          Watch your “snake” turn into a growth engine. Score = small actions. Modes = different
+          realities: focused growth vs chaos vs running out of time.
         </p>
-        <div class="growth-main-row">
-          <div class="growth-icon" id="growthIcon">🏚️</div>
-          <div>
-            <div class="growth-stage" id="growthStage">Struggling presence</div>
-            <div class="growth-desc" id="growthDesc">
-              You exist online, but customers can’t really find or trust you yet.
-            </div>
+        <div class="score-row">
+          <span>Growth stage:</span>
+          <strong id="growthStage">Struggling presence</strong>
+        </div>
+        <div class="score-row">
+          <span>Momentum:</span>
+          <strong id="momentumLabel">Barely moving</strong>
+        </div>
+        <div class="score-row">
+          <span>Customers on screen:</span>
+          <strong id="customersSpan">—</strong>
+        </div>
+        <div class="lead-meter">
+          Live metaphor: each point could be a <span>⭐ review</span>, <span>📈 ranking</span>, or <span>📞 inbound call</span>.
+        </div>
+
+        <div class="kids-config">
+          <label for="kidsNameInput">Kids / ABC mode</label>
+          <div class="kids-input-row">
+            <input id="kidsNameInput" type="text" placeholder="Type their name (e.g. Sarah)" />
+            <button type="button" id="kidsNameApply" class="btn btn-primary btn-small">Set</button>
+          </div>
+          <div class="kids-pill">
+            <span>🎨</span>
+            <span>Snake will chase words like <strong>FUN</strong>, <strong>SMILE</strong>, <strong>LOVE</strong>, or sentences using their name.</span>
+          </div>
+          <div class="kids-words">
+            Examples: <strong>FUN · TOYS · LEARN · GROW · SMILE · HAPPY · LOVE · SUN · JOY</strong>
           </div>
         </div>
-        <div class="growth-row">
-          <span>Customers arriving:</span>
-          <span class="customers-span" id="customersSpan">—</span>
+
+        <div class="note-bar">
+          <strong>Goal:</strong> hit 20+ in Growth or Magic mode. Then imagine each point is a real
+          action we help you systemize — SEO, content, reviews, offers, and follow-up.
         </div>
-        <div class="growth-row">
-          <span>Momentum:</span>
-          <span id="momentumLabel">Barely moving</span>
-        </div>
-        <div class="growth-row">
-          <span>Psychology mode:</span>
-          <span id="psychLabel">Classic game loop</span>
-        </div>
-        <div class="growth-tips" id="growthTipsBox">
-          <strong>Pro tip:</strong> Every “bite” in Growth Mode is a marketing move —
-          a review, a ranking, an offer that lands. Your snake shows what consistency feels like.
-        </div>
-        <div class="growth-note">
-          Tip: Try <strong>Growth</strong> to see marketing icons, or
-          <strong>End-of-Career</strong> to feel how fast the years go.
-          Turn on <strong>Magic ✨</strong> when you need a reminder that momentum can feel fun again.
+
+        <div style="margin-top:10px;">
+          <a href="tel:17207128615" class="btn btn-primary btn-small" style="width:100%;justify-content:center;">
+            Talk about building this kind of engine
+          </a>
         </div>
       </aside>
     </div>
-
-    <p style="margin-top:10px;font-size:0.9rem;color:var(--text-soft);">
-      Goal suggestion: Hit a score of <strong>20+</strong> in any mode.
-      Imagine every point is a meaningful action: ranking higher, earning reviews, fixing your website,
-      dialing in your offer. That’s how momentum feels in real life.
-    </p>
-  </div>
-
-  <!-- MONEY SECTION -->
-  <div class="strip js-animate">
-    <div class="two-col">
-      <div class="card">
-        <h2 class="section-title">Chasing the bag (not just “boosts”)</h2>
-        <p>
-          In the game, you’re chasing icons that make your snake — and your business — bigger.
-          In real life, those icons look like:
-        </p>
-        <ul class="bullets">
-          <li>A Google Business Profile that shows up every time</li>
-          <li>Landing pages that don’t leak hard-won visitors</li>
-          <li>Follow-up systems that don’t forget about leads</li>
-          <li>Reviews that make strangers instantly trust you</li>
-        </ul>
-        <p style="margin-top:8px;font-size:0.9rem;">
-          We help you stop chasing random “boosts” and start stacking real wins —
-          the kind that land in your bank account, not just in your notifications.
-        </p>
-      </div>
-      <div class="money-card">
-        <div class="speech-money">💬 “Get a bag, not just a ‘bump’.”</div>
-        <p>
-          Imagine this same interactive, funny, “sticky” experience living on your website —
-          customized to your products, services, and story. Instead of people bouncing,
-          they remember you, share you, and come back.
-        </p>
-        <p style="margin-top:6px;font-size:0.9rem;">
-          We design experiences that sell <em>without</em> feeling salesy — playful on the surface,
-          strategically serious underneath.
-        </p>
-        <a href="tel:17207128615" class="btn btn-primary btn-full" style="margin-top:8px;">
-          Get a custom interactive campaign
-        </a>
-        <div class="money-floating">💰</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- KIDS / FUN SECTION -->
-  <div class="strip-alt js-animate slide-left">
-    <h2 class="section-title">Kids mode, donut chaos & teaching without lecturing</h2>
-    <p class="section-lead">
-      We added fun modes on purpose. Donuts, countdowns, ABCs, candy and magic — they’re silly,
-      but they prove a serious point: people remember how you make them <em>feel</em>.
-    </p>
-    <div class="two-col">
-      <div class="kids-card">
-        <h3>Kids name &amp; candy mode</h3>
-        <p>
-          Type a kid’s name and let the snake chase <strong>their</strong> words:
-          “Sarah likes to learn. Sarah is fun. Sarah is amazing.” Candy, colors and
-          positive affirmations make it feel like a game and a pep talk.
-        </p>
-        <div class="kids-letters">
-          <span>F</span><span>U</span><span>N</span><span>🎉</span><span>🍭</span>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Donut Attack, End-of-Career & Magic</h3>
-        <p>
-          <strong>Donut Attack:</strong> chase donuts, cookies and cupcakes. Watch how quickly
-          the screen fills up when you’re reactive instead of strategic.
-        </p>
-        <p>
-          <strong>End-of-Career Timer:</strong> a gentle gut-check. The countdown stands in for
-          the years between now and “I wish I’d started sooner.”
-        </p>
-        <p>
-          <strong>Magic mode:</strong> sparkles, neon and growth “spells” to remind you that momentum
-          can feel fun when you have a real system behind it.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- INTERACTIVE OFFER SECTION -->
-  <div class="strip js-animate slide-right">
-    <h2 class="section-title">Put this psychology to work in your campaigns</h2>
-    <p class="section-lead">
-      Whether you sell walk-in tubs, software, home services, or consulting —
-      we can build interactive funnels, tools, and content that use the same loops
-      you just played with: reward, progress, emotion, and momentum.
-    </p>
-    <div class="two-col">
-      <div class="card">
-        <h3>What we can build for you</h3>
-        <ul class="bullets">
-          <li>Interactive games that teach and pre-sell your services</li>
-          <li>“Choose-your-own-adventure” funnels that segment visitors</li>
-          <li>Price calculators and ROI simulators that reduce friction</li>
-          <li>Safety checklists, marketing planners, or DIY vs. done-for-you tools</li>
-        </ul>
-        <p style="margin-top:6px;font-size:0.9rem;">
-          All customized to your brand, your audience, and your growth goals —
-          not some generic template.
-        </p>
-      </div>
-      <div class="card">
-        <h3>What you get from SearchConverts</h3>
-        <ul class="bullets">
-          <li>Strategy first: we map the funnel before we design the fun</li>
-          <li>Copy that respects human psychology, not just algorithms</li>
-          <li>Technical implementation (Shopify, WordPress, or custom HTML)</li>
-          <li>Reporting so you can see what’s working and why</li>
-        </ul>
-        <p style="margin-top:6px;font-size:0.9rem;">
-          This game is just one example. The real magic is combining it with
-          your offers, your story, and your traffic.
-        </p>
-        <a href="tel:17207128615" class="btn btn-primary btn-full" style="margin-top:8px;">
-          Talk about an interactive funnel for my business
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- FINAL CTA -->
-  <div class="final-strip js-animate">
-    <h2>Ready to grow your business on purpose?</h2>
-    <p>
-      If a simple game can help you <em>feel</em> how growth is created,
-      imagine what happens when we apply the same psychology, structure, and testing
-      to your full marketing system.
-    </p>
-    <p>
-      SearchConverts helps turn scattered efforts into a clear, measurable growth engine —
-      so you’re not just busy, you’re building momentum.
-    </p>
-    <p style="margin-top:6px;">
-      Call <strong>720-712-8615</strong> for a marketing evaluation and to explore
-      interactive experiences, SEO, content, and campaigns tuned to your business.
-    </p>
-    <a href="tel:17207128615" class="btn btn-primary">Call 720-712-8615</a>
-  </div>
-
+  </section>
 </div>
 
-<!-- WIN MODAL -->
+<!-- WIN / LOSE MODALS -->
 <div id="winBackdrop" class="modal-backdrop">
   <div class="modal">
     <button class="modal-close" data-close="winBackdrop">✕</button>
     <div class="modal-badge">🏆 You hit the growth goal</div>
     <h2>You just “won” the growth game — now let’s do it for real.</h2>
-    <p>
-      Hitting a score of <strong>20+</strong> means you kept making small, smart moves
-      without quitting when it got tight. That’s the whole game in business too.
-    </p>
-    <p>
-      If you’d like us to map out a simple, realistic growth plan for your business — built on
-      the same psychology you just played with — we’d love to talk.
-    </p>
-    <p>
-      Mention the <strong>Grow My Business Game</strong> when you call, and ask about
-      interactive experiences for your website.
-    </p>
-    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-      <a href="tel:17207128615" class="btn btn-primary">Call 720-712-8615</a>
-      <button class="btn btn-secondary" data-close="winBackdrop">Keep playing</button>
+    <p>Hitting a score of <strong>20+</strong> means you kept making small, smart moves without quitting when it got tight.</p>
+    <p>If you’d like a realistic growth plan built on the same psychology you just played with, we’d love to talk.</p>
+    <p>Mention the <strong>Grow My Business Game</strong> when you call.</p>
+    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+      <a href="tel:17207128615" class="btn btn-primary btn-small">Call 720-712-8615</a>
+      <button class="btn btn-secondary btn-small" data-close="winBackdrop">Keep playing</button>
     </div>
   </div>
 </div>
 
-<!-- LOSE MODAL -->
 <div id="loseBackdrop" class="modal-backdrop">
   <div class="modal">
     <button class="modal-close" data-close="loseBackdrop">✕</button>
     <div class="modal-badge">💡 Didn’t beat it? Your business still can.</div>
     <h2>The game ended. Your story doesn’t have to.</h2>
     <p>
-      Snake is unforgiving on purpose. One bad turn and it’s over. Business can feel like that —
-      but in real life, you get to reset, rethink, and rebuild systems that make growth easier.
+      Snake is unforgiving on purpose. In business, you get to reset, rethink, and rebuild systems that
+      make growth easier.
     </p>
-    <p>
-      If you’re tired of guessing with your marketing, we can help you build a calm, clear
-      growth plan that doesn’t depend on luck or heroic sprints.
-    </p>
-    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-      <a href="tel:17207128615" class="btn btn-primary">Talk strategy</a>
-      <button class="btn btn-secondary" data-close="loseBackdrop">Try again</button>
+    <p>If you’re tired of guessing with your marketing, we can help you build a calm, clear growth plan.</p>
+    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+      <a href="tel:17207128615" class="btn btn-primary btn-small">Talk strategy</a>
+      <button class="btn btn-secondary btn-small" data-close="loseBackdrop">Try again</button>
     </div>
   </div>
 </div>
@@ -1657,10 +1058,42 @@
   const ctx = canvas.getContext('2d');
   const cols = 20;
   const rows = 20;
+  const cellSize = canvas.width / cols;
 
-  let cellSize = canvas.width / cols;
+  // UI elements
+  const modeLabel = document.getElementById('modeLabel');
+  const scoreLabel = document.getElementById('scoreLabel');
+  const timerPill = document.getElementById('timerPill');
+  const timerLabel = document.getElementById('timerLabel');
+  const healthFill = document.getElementById('healthFill');
+  const healthTagline = document.getElementById('healthTagline');
+  const growthStage = document.getElementById('growthStage');
+  const momentumLabel = document.getElementById('momentumLabel');
+  const customersSpan = document.getElementById('customersSpan');
+  const speechBubble = document.getElementById('speechBubble');
+  const levelPop = document.getElementById('levelPop');
+  const controllerDock = document.getElementById('controllerDock');
+  const dockMeterFill = document.getElementById('dockMeterFill');
+  const screenWrapper = document.getElementById('screenWrapper');
 
-  let mode = 'classic';
+  const modeButtons = document.querySelectorAll('[data-mode]');
+  const diffButtons = document.querySelectorAll('[data-diff]');
+  const dpadButtons = document.querySelectorAll('.dpad-btn');
+
+  const startBtn = document.getElementById('startBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const soundToggle = document.getElementById('soundToggle');
+
+  const kidsNameInput = document.getElementById('kidsNameInput');
+  const kidsNameApply = document.getElementById('kidsNameApply');
+
+  const dockSizeSmall = document.getElementById('dockSizeSmall');
+  const dockSizeMedium = document.getElementById('dockSizeMedium');
+  const dockSizeLarge = document.getElementById('dockSizeLarge');
+
+  // Game state
+  let mode = 'growth';
   let difficulty = 'medium';
   let running = false;
   let snake = [];
@@ -1672,216 +1105,60 @@
   let countdownTimer = null;
   let timeLeft = 60;
   let soundOn = true;
-  let kidName = '';
-  let deviceMode = 'auto';
-  let level = 1;
+  let magicPulse = 0;
 
-  let lastSpeedBoost = 0;
-  let baseSpeed = 140;
-
-  const modeLabel = document.getElementById('modeLabel');
-  const scoreLabel = document.getElementById('scoreLabel');
-  const timerPill = document.getElementById('timerPill');
-  const timerLabel = document.getElementById('timerLabel');
-  const healthFill = document.getElementById('healthFill');
-  const healthTagline = document.getElementById('healthTagline');
-  const growthIcon = document.getElementById('growthIcon');
-  const growthStage = document.getElementById('growthStage');
-  const growthDesc = document.getElementById('growthDesc');
-  const customersSpan = document.getElementById('customersSpan');
-  const momentumLabel = document.getElementById('momentumLabel');
-  const psychLabel = document.getElementById('psychLabel');
-  const growthTipsBox = document.getElementById('growthTipsBox');
-
-  const speech = document.getElementById('speechBubble');
-  const levelBadge = document.getElementById('levelBadge');
-  const consoleShell = document.getElementById('consoleShell');
-
-  const startBtn = document.getElementById('startBtn');
-  const pauseBtn = document.getElementById('pauseBtn');
-  const resetBtn = document.getElementById('resetBtn');
-  const difficultySelect = document.getElementById('difficultySelect');
-  const deviceSelect = document.getElementById('deviceSelect');
-  const padSizeSelect = document.getElementById('padSizeSelect');
-  const padStyleSelect = document.getElementById('padStyleSelect');
-  const kidNameInput = document.getElementById('kidNameInput');
-  const applyKidName = document.getElementById('applyKidName');
-  const soundSwitch = document.getElementById('soundSwitch');
-
-  const modeButtons = document.querySelectorAll('.btn-toggle');
-  const dpadShell = document.getElementById('dpadShell');
-  const dpadDock = document.getElementById('dpadDock');
-  const dpadButtons = document.querySelectorAll('.dpad-btn');
-  const centerBoost = document.getElementById('centerBoost');
-
-  const winBackdrop = document.getElementById('winBackdrop');
-  const loseBackdrop = document.getElementById('loseBackdrop');
-  const modalCloseBtns = document.querySelectorAll('[data-close]');
-
-  const kidsWordsEasy = ['FUN', 'JOY', 'LOVE', 'SMILE', 'PLAY'];
-  const kidsWordsMedium = ['HAPPY', 'SMILES', 'GROW', 'LEARN', 'KIND'];
-  const kidsWordsHard = ['SUNSHINE', 'AMAZING', 'BRAVE', 'SMART', 'CREATIVE'];
-
+  // Kids mode words
+  const kidsBaseWords = ['FUN', 'SMILE', 'LOVE', 'HAPPY', 'JOY', 'GROW', 'LEARN', 'SUN', 'TOYS'];
+  let kidsWords = [...kidsBaseWords];
   let kidsWordIndex = 0;
-  let kidsModeLevel = 'easy';
+  let kidsLetterIndex = 0;
+  let kidsName = '';
 
-  const growthPhrases = [
-    'SEO win! You just claimed a ranking.',
-    'New review landed. Trust dial just turned up.',
-    'Your content pulled in a lead.',
-    'Better offer, better conversion.',
-    'Google Business Profile just did its job.',
-    'Someone opened and clicked your email.',
-    'A repeat customer came back on their own.',
-    'Your brand just got a little more unforgettable.'
-  ];
-
-  const donutPhrases = [
-    'Sprinkles = small experiments.',
-    'Donuts are fun. Profit is better.',
-    'Sugar rush without a strategy = mess.',
-    'Too many donuts, not enough systems?',
-    'Frosting is the ad — cake is the offer.'
-  ];
-
-  const magicPhrases = [
-    '✨ Tiny actions compound into big outcomes.',
-    '✨ Systems turn “hope” into momentum.',
-    '✨ Focus + time = unfair advantage.',
-    '✨ Your future pipeline is being built right now.',
-    '✨ Magic is just good psychology plus follow-through.'
-  ];
-
-  const classicPhrases = [
-    'Classic mode: just you, the snake, and your habits.',
-    'Every turn is a small decision that compounds.',
-    'Crash, reset, learn — that’s the whole game.',
-    'The scoreboard doesn’t lie, in games or marketing.'
-  ];
-
-  let lastPhraseIndex = -1;
-
-  function playBeep(freq, duration, type = 'square', volume = 0.02) {
+  // SOUND
+  function playBeep(freq, duration, type = 'square', volume = 0.04) {
     if (!soundOn || typeof AudioContext === 'undefined') return;
     try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      const audioCtx = new AudioCtx();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctxAudio.createOscillator();
+      const gain = ctxAudio.createGain();
       osc.type = type;
       osc.frequency.value = freq;
       gain.gain.value = volume;
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(ctxAudio.destination);
       osc.start();
-      osc.stop(audioCtx.currentTime + duration / 1000);
-    } catch (e) {}
+      osc.stop(ctxAudio.currentTime + duration / 1000);
+    } catch(e) {}
   }
 
-  function showSpeech(text, ms = 1600) {
-    if (!speech) return;
-    speech.textContent = text;
-    speech.classList.add('visible');
+  // UI helpers
+  function showSpeech(text, ms = 1400) {
+    if (!speechBubble) return;
+    speechBubble.textContent = text;
+    speechBubble.classList.add('visible');
     setTimeout(() => {
-      speech.classList.remove('visible');
+      speechBubble.classList.remove('visible');
     }, ms);
   }
 
-  function showLevelBadge(text = 'Level up!') {
-    if (!levelBadge) return;
-    levelBadge.textContent = text;
-    levelBadge.classList.add('visible');
+  function flashLevelUp() {
+    if (!levelPop) return;
+    levelPop.classList.add('visible');
     setTimeout(() => {
-      levelBadge.classList.remove('visible');
-    }, 1200);
-  }
-
-  function resetState(resetScore = true) {
-    snake = [
-      { x: 10, y: 10 },
-      { x: 9, y: 10 },
-      { x: 8, y: 10 }
-    ];
-    direction = 'right';
-    nextDirection = 'right';
-    level = 1;
-    if (resetScore) {
-      score = 0;
-      updateScoreUI();
-      updateGrowthFromScore();
-    }
-    placeFood();
-  }
-
-  function placeFood() {
-    let fx, fy, valid = false;
-    while (!valid) {
-      fx = Math.floor(Math.random() * cols);
-      fy = Math.floor(Math.random() * rows);
-      if (!snake.some(s => s.x === fx && s.y === fy)) {
-        valid = true;
-      }
-    }
-
-    const foodObj = { x: fx, y: fy, kind: 'default', symbol: '●' };
-
-    if (mode === 'growth') {
-      const items = ['📈', '⭐', '💬', '📍', '📝', '👥', '💻', '🏆'];
-      const idx = Math.floor(Math.random() * items.length);
-      foodObj.kind = 'growth';
-      foodObj.symbol = items[idx];
-    } else if (mode === 'donut') {
-      const donuts = ['🍩', '🍪', '🧁', '🍰', '🥐', '🍭'];
-      const idx = Math.floor(Math.random() * donuts.length);
-      foodObj.kind = 'donut';
-      foodObj.symbol = donuts[idx];
-    } else if (mode === 'kids') {
-      foodObj.kind = 'kids';
-      const wordList = kidsModeLevel === 'easy' ? kidsWordsEasy :
-                       kidsModeLevel === 'medium' ? kidsWordsMedium :
-                       kidsWordsHard;
-      const word = wordList[kidsWordIndex % wordList.length];
-      const charIndex = score % Math.max(word.length, 1);
-      const ch = word[charIndex] || 'A';
-      foodObj.symbol = ch;
-      foodObj.word = word;
-      foodObj.charIndex = charIndex;
-    } else if (mode === 'magic') {
-      const symbols = ['✨', '💫', '⭐', '🌈', '💎', '🔥'];
-      foodObj.kind = 'magic';
-      foodObj.symbol = symbols[Math.floor(Math.random() * symbols.length)];
-    } else {
-      foodObj.kind = 'classic';
-      foodObj.symbol = '●';
-    }
-
-    food = foodObj;
+      levelPop.classList.remove('visible');
+    }, 1000);
   }
 
   function updateScoreUI() {
     scoreLabel.textContent = String(score);
+    const meterPct = Math.max(10, Math.min(100, score * 4));
+    dockMeterFill.style.width = meterPct + '%';
   }
 
-  function updateHealthBar() {
+  function updateHealthAndGrowth() {
     const clamped = Math.max(0, Math.min(30, score));
     const pct = (clamped / 30) * 100;
     healthFill.style.width = pct + '%';
-
-    if (score <= 2) {
-      healthTagline.textContent = 'Struggling';
-    } else if (score <= 6) {
-      healthTagline.textContent = 'Finding your footing';
-    } else if (score <= 12) {
-      healthTagline.textContent = 'Momentum building';
-    } else if (score <= 20) {
-      healthTagline.textContent = 'Recognizable brand';
-    } else {
-      healthTagline.textContent = 'Category leader';
-    }
-  }
-
-  function updateGrowthFromScore() {
-    updateHealthBar();
 
     let stageIndex = 0;
     if (score >= 3) stageIndex = 1;
@@ -1891,82 +1168,91 @@
 
     const stages = [
       {
-        icon: '🏚️',
         label: 'Struggling presence',
         desc: 'You exist online, but customers can’t really find or trust you yet.',
-        momentum: 'Barely moving'
+        momentum: 'Barely moving',
+        health: 'Just getting started'
       },
       {
-        icon: '🏠',
         label: 'Basic online home',
         desc: 'You’ve got a site and a few listings, but results are inconsistent.',
-        momentum: 'Starting to move'
+        momentum: 'Starting to move',
+        health: 'Finding your footing'
       },
       {
-        icon: '🏬',
         label: 'Growing local brand',
-        desc: 'Local search, reviews, and offers are starting to work for you.',
-        momentum: 'Noticeable growth'
+        desc: 'Local search, reviews, and offers are starting to work.',
+        momentum: 'Noticeable growth',
+        health: 'Momentum building'
       },
       {
-        icon: '🏙️',
         label: 'Regional authority',
         desc: 'Your marketing feels consistent and your brand is recognized.',
-        momentum: 'Compounding'
+        momentum: 'Compounding',
+        health: 'Recognizable brand'
       },
       {
-        icon: '🌎',
         label: 'Category leader',
         desc: 'You set the standard in your niche. Marketing amplifies every move.',
-        momentum: 'Hard to ignore'
+        momentum: 'Hard to ignore',
+        health: 'Category leader'
       }
     ];
 
     const current = stages[stageIndex];
-    growthIcon.textContent = current.icon;
     growthStage.textContent = current.label;
-    growthDesc.textContent = current.desc;
     momentumLabel.textContent = current.momentum;
+    healthTagline.textContent = current.health;
 
-    const customers = Math.min(score, 12);
-    customersSpan.textContent = customers > 0 ? '👤'.repeat(customers) : '—';
+    const maxFaces = 10;
+    const faces = Math.min(maxFaces, Math.floor(score / 2));
+    customersSpan.textContent = faces > 0 ? '👤'.repeat(faces) : '—';
+  }
 
-    if (mode === 'growth') {
-      psychLabel.textContent = 'Reward loops, progress bars & social proof';
-      growthTipsBox.innerHTML =
-        '<strong>Growth Mode:</strong> each icon is a marketing action — reviews, rankings, offers, nurture. ' +
-        'Look at how the health bar and “customers” row track your consistency.';
+  // Snake core
+  function resetSnake() {
+    snake = [
+      { x: 10, y: 10 },
+      { x: 9, y: 10 },
+      { x: 8, y: 10 }
+    ];
+    direction = 'right';
+    nextDirection = 'right';
+  }
+
+  function placeFood() {
+    let fx, fy, valid = false;
+    while (!valid) {
+      fx = Math.floor(Math.random() * cols);
+      fy = Math.floor(Math.random() * rows);
+      if (!snake.some(seg => seg.x === fx && seg.y === fy)) {
+        valid = true;
+      }
+    }
+
+    if (mode === 'kids') {
+      const words = kidsWords.length ? kidsWords : kidsBaseWords;
+      const word = words[kidsWordIndex % words.length];
+      const letter = word[kidsLetterIndex % word.length];
+      food = { x: fx, y: fy, type: 'letter', char: letter };
+    } else if (mode === 'growth') {
+      const icons = ['📈', '⭐', '💬', '📍', '📝', '👥', '💻', '🏆'];
+      const icon = icons[Math.floor(Math.random() * icons.length)];
+      food = { x: fx, y: fy, type: 'growth', icon };
     } else if (mode === 'donut') {
-      psychLabel.textContent = 'Fun distractions vs focused systems';
-      growthTipsBox.innerHTML =
-        '<strong>Donut Attack:</strong> fun, fast and chaotic — great reminder of what happens when your calendar ' +
-        'is full of activity but not strategy.';
-    } else if (mode === 'countdown') {
-      psychLabel.textContent = 'Time pressure & urgency';
-      growthTipsBox.innerHTML =
-        '<strong>End-of-Career Timer:</strong> the countdown stands in for the remaining years in your career. ' +
-        'Every bite is a project you actually shipped instead of just talking about.';
-    } else if (mode === 'kids') {
-      psychLabel.textContent = 'Positive loops & emotional anchors';
-      growthTipsBox.innerHTML =
-        '<strong>Kids Mode:</strong> names + affirmations + candy = a tiny example of how fun, ' +
-        'emotionally positive experiences keep people engaged with your brand.';
+      const donuts = ['🍩', '🍪', '🧁', '🍰', '🍬', '🍭'];
+      const icon = donuts[Math.floor(Math.random() * donuts.length)];
+      food = { x: fx, y: fy, type: 'donut', icon };
     } else if (mode === 'magic') {
-      psychLabel.textContent = 'Surprise, delight & pattern breaks';
-      growthTipsBox.innerHTML =
-        '<strong>Magic Mode:</strong> sparkles and surprises break patterns and reset attention — ' +
-        'just like a standout campaign does in a noisy feed.';
+      const icons = ['✨','🪄','💎','🌟','🚀','📣'];
+      const icon = icons[Math.floor(Math.random() * icons.length)];
+      food = { x: fx, y: fy, type: 'magic', icon };
     } else {
-      psychLabel.textContent = 'Classic game loop & habits';
-      growthTipsBox.innerHTML =
-        '<strong>Classic Mode:</strong> simple, unforgiving, habit-based. Great metaphor for how ' +
-        'good and bad patterns create results over time.';
+      food = { x: fx, y: fy, type: 'classic' };
     }
   }
 
   function drawBackground() {
-    cellSize = canvas.width / cols;
-
     if (mode === 'classic') {
       ctx.fillStyle = '#020617';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -1985,108 +1271,81 @@
         ctx.stroke();
       }
     } else if (mode === 'growth') {
-      const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      gradient.addColorStop(0, '#020617');
-      gradient.addColorStop(0.5, '#0f172a');
-      gradient.addColorStop(1, '#022c22');
-      ctx.fillStyle = gradient;
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#020617');
+      grad.addColorStop(1, '#022c22');
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     } else if (mode === 'donut') {
-      const gradient = ctx.createRadialGradient(
-        canvas.width / 2, canvas.height / 2, 40,
-        canvas.width / 2, canvas.height / 2, canvas.width / 1.2
+      const grad = ctx.createRadialGradient(
+        canvas.width / 2,
+        canvas.height / 2,
+        20,
+        canvas.width / 2,
+        canvas.height / 2,
+        canvas.width / 1.4
       );
-      gradient.addColorStop(0, '#111827');
-      gradient.addColorStop(1, '#020617');
-      ctx.fillStyle = gradient;
+      grad.addColorStop(0, '#111827');
+      grad.addColorStop(1, '#4b1f1f');
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     } else if (mode === 'countdown') {
-      const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      gradient.addColorStop(0, '#0f172a');
-      gradient.addColorStop(0.5, '#7f1d1d');
-      gradient.addColorStop(1, '#450a0a');
-      ctx.fillStyle = gradient;
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(1, '#7f1d1d');
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     } else if (mode === 'kids') {
-      const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      gradient.addColorStop(0, '#1d4ed8');
-      gradient.addColorStop(0.5, '#0ea5e9');
-      gradient.addColorStop(1, '#22c55e');
-      ctx.fillStyle = gradient;
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#1d4ed8');
+      grad.addColorStop(0.5, '#ec4899');
+      grad.addColorStop(1, '#22c55e');
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Light rainbow band
-      ctx.globalAlpha = 0.16;
-      ctx.fillStyle = '#f97316';
-      ctx.beginPath();
-      ctx.arc(canvas.width * 0.2, canvas.height * 1.1, canvas.width, Math.PI * 1.1, Math.PI * 1.35);
-      ctx.fill();
-      ctx.globalAlpha = 1;
     } else if (mode === 'magic') {
-      const gradient = ctx.createRadialGradient(
-        canvas.width * 0.2, canvas.height * 0.1, 20,
-        canvas.width, canvas.height, canvas.width
+      const grad = ctx.createRadialGradient(
+        canvas.width / 2,
+        canvas.height / 2,
+        magicPulse ? 10 : 40,
+        canvas.width / 2,
+        canvas.height / 2,
+        canvas.width / 1.2
       );
-      gradient.addColorStop(0, '#4c1d95');
-      gradient.addColorStop(0.3, '#0f172a');
-      gradient.addColorStop(1, '#020617');
-      ctx.fillStyle = gradient;
+      grad.addColorStop(0, '#020617');
+      grad.addColorStop(0.4, '#4c1d95');
+      grad.addColorStop(0.8, '#0f766e');
+      grad.addColorStop(1, '#000000');
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      const sparkles = 30;
-      ctx.fillStyle = 'rgba(244, 244, 245, 0.6)';
-      for (let i = 0; i < sparkles; i++) {
-        const x = Math.random() * canvas.width;
-        const y = Math.random() * canvas.height;
-        ctx.fillRect(x, y, 1, 1);
-      }
+      if (magicPulse > 0) magicPulse--;
     }
+    // border frame so it visually matches collision
+    ctx.strokeStyle = 'rgba(148,163,184,0.8)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(0.5, 0.5, canvas.width - 1, canvas.height - 1);
   }
 
   function drawSnake() {
     if (!snake.length) return;
 
-    ctx.save();
+    const head = snake[0];
 
+    // Continuous snake path
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
 
-    let strokeWidth = cellSize * 0.8;
-    if (mode === 'kids') strokeWidth = cellSize * 0.9;
-    if (mode === 'magic') strokeWidth = cellSize * 0.85;
-
-    ctx.lineWidth = strokeWidth;
-
-    const tail = snake[snake.length - 1];
-    const head = snake[0];
-
-    const gradient = ctx.createLinearGradient(
-      tail.x * cellSize + cellSize / 2,
-      tail.y * cellSize + cellSize / 2,
-      head.x * cellSize + cellSize / 2,
-      head.y * cellSize + cellSize / 2
-    );
-
-    if (mode === 'magic') {
-      gradient.addColorStop(0, '#f97316');
-      gradient.addColorStop(0.5, '#e879f9');
-      gradient.addColorStop(1, '#38bdf8');
-    } else if (mode === 'kids') {
-      gradient.addColorStop(0, '#facc15');
-      gradient.addColorStop(0.5, '#fb7185');
-      gradient.addColorStop(1, '#22c55e');
+    let baseColor = '#22c55e';
+    let accent = '#4ade80';
+    if (mode === 'kids') {
+      baseColor = '#facc15';
+      accent = '#fb7185';
     } else if (mode === 'donut') {
-      gradient.addColorStop(0, '#f97373');
-      gradient.addColorStop(1, '#facc15');
-    } else if (mode === 'growth') {
-      gradient.addColorStop(0, '#bbf7d0');
-      gradient.addColorStop(1, '#22c55e');
-    } else {
-      gradient.addColorStop(0, '#22c55e');
-      gradient.addColorStop(1, '#16a34a');
+      baseColor = '#f97316';
+      accent = '#facc15';
+    } else if (mode === 'magic') {
+      baseColor = '#ec4899';
+      accent = '#38bdf8';
     }
-
-    ctx.strokeStyle = gradient;
 
     ctx.beginPath();
     for (let i = snake.length - 1; i >= 0; i--) {
@@ -2099,58 +1358,96 @@
         ctx.lineTo(cx, cy);
       }
     }
+
+    const gradient = ctx.createLinearGradient(
+      snake[snake.length - 1].x * cellSize,
+      snake[snake.length - 1].y * cellSize,
+      head.x * cellSize,
+      head.y * cellSize
+    );
+    gradient.addColorStop(0, 'rgba(15,118,110,0.8)');
+    gradient.addColorStop(0.4, baseColor);
+    gradient.addColorStop(1, accent);
+
+    ctx.strokeStyle = gradient;
+    ctx.lineWidth = cellSize * 0.7;
     ctx.stroke();
 
-    // Head overlay for eyes
+    // Head highlight
     const hx = head.x * cellSize + cellSize / 2;
     const hy = head.y * cellSize + cellSize / 2;
+    ctx.beginPath();
+    ctx.arc(hx, hy, cellSize * 0.38, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(248, 250, 252, 0.15)';
+    ctx.fill();
 
-    ctx.fillStyle = '#ecfeff';
-    const eyeOffset = cellSize * 0.18;
-    const eyeRadius = cellSize * 0.09;
-    if (direction === 'up' || direction === 'down') {
+    // Tiny eyes for fun
+    ctx.fillStyle = '#fefce8';
+    const eyeOffset = cellSize * 0.14;
+    if (direction === 'right') {
       ctx.beginPath();
-      ctx.arc(hx - eyeOffset, hy - eyeOffset, eyeRadius, 0, Math.PI * 2);
-      ctx.arc(hx + eyeOffset, hy - eyeOffset, eyeRadius, 0, Math.PI * 2);
+      ctx.arc(hx + eyeOffset, hy - eyeOffset, 2, 0, Math.PI * 2);
+      ctx.arc(hx + eyeOffset, hy + eyeOffset, 2, 0, Math.PI * 2);
       ctx.fill();
     } else if (direction === 'left') {
       ctx.beginPath();
-      ctx.arc(hx - eyeOffset, hy - eyeOffset, eyeRadius, 0, Math.PI * 2);
-      ctx.arc(hx - eyeOffset, hy + eyeOffset, eyeRadius, 0, Math.PI * 2);
+      ctx.arc(hx - eyeOffset, hy - eyeOffset, 2, 0, Math.PI * 2);
+      ctx.arc(hx - eyeOffset, hy + eyeOffset, 2, 0, Math.PI * 2);
       ctx.fill();
-    } else {
+    } else if (direction === 'up') {
       ctx.beginPath();
-      ctx.arc(hx + eyeOffset, hy - eyeOffset, eyeRadius, 0, Math.PI * 2);
-      ctx.arc(hx + eyeOffset, hy + eyeOffset, eyeRadius, 0, Math.PI * 2);
+      ctx.arc(hx - eyeOffset, hy - eyeOffset, 2, 0, Math.PI * 2);
+      ctx.arc(hx + eyeOffset, hy - eyeOffset, 2, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (direction === 'down') {
+      ctx.beginPath();
+      ctx.arc(hx - eyeOffset, hy + eyeOffset, 2, 0, Math.PI * 2);
+      ctx.arc(hx + eyeOffset, hy + eyeOffset, 2, 0, Math.PI * 2);
       ctx.fill();
     }
-
-    ctx.restore();
   }
 
   function drawFood() {
     if (!food) return;
-    const x = food.x * cellSize + cellSize / 2;
-    const y = food.y * cellSize + cellSize / 2;
-
-    ctx.save();
-    ctx.font = Math.floor(cellSize * (mode === 'kids' ? 0.9 : 0.8)) + 'px system-ui, emoji';
+    const cx = food.x * cellSize + cellSize / 2;
+    const cy = food.y * cellSize + cellSize / 2;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
-    if (mode === 'classic') {
-      ctx.fillStyle = '#facc15';
+    if (mode === 'kids' && food.type === 'letter') {
+      const rainbow = ctx.createRadialGradient(cx, cy, 4, cx, cy, cellSize * 0.7);
+      rainbow.addColorStop(0, '#fef9c3');
+      rainbow.addColorStop(0.4, '#fca5a5');
+      rainbow.addColorStop(0.8, '#a5b4fc');
+      rainbow.addColorStop(1, '#22c55e');
       ctx.beginPath();
-      ctx.arc(x, y, cellSize * 0.35, 0, Math.PI * 2);
+      ctx.arc(cx, cy, cellSize * 0.6, 0, Math.PI * 2);
+      ctx.fillStyle = rainbow;
       ctx.fill();
-    } else if (mode === 'kids') {
-      ctx.fillStyle = '#fef9c3';
-      ctx.fillText(food.symbol, x, y);
-    } else {
-      ctx.fillText(food.symbol, x, y);
-    }
 
-    ctx.restore();
+      ctx.fillStyle = '#111827';
+      ctx.font = Math.floor(cellSize * 0.9) + 'px system-ui, sans-serif';
+      ctx.fillText(food.char, cx, cy);
+    } else if (mode === 'growth' && food.type === 'growth') {
+      ctx.font = Math.floor(cellSize * 0.9) + 'px system-ui, sans-serif';
+      ctx.fillText(food.icon, cx, cy);
+    } else if (mode === 'donut' && food.type === 'donut') {
+      ctx.font = Math.floor(cellSize * 0.95) + 'px system-ui, sans-serif';
+      ctx.fillText(food.icon, cx, cy);
+    } else if (mode === 'magic' && food.type === 'magic') {
+      ctx.font = Math.floor(cellSize * 0.9) + 'px system-ui, sans-serif';
+      ctx.fillText(food.icon, cx, cy);
+    } else {
+      // simple glowing orb
+      const grad = ctx.createRadialGradient(cx, cy, 3, cx, cy, cellSize * 0.6);
+      grad.addColorStop(0, '#fef3c7');
+      grad.addColorStop(0.4, '#facc15');
+      grad.addColorStop(1, '#b45309');
+      ctx.beginPath();
+      ctx.arc(cx, cy, cellSize * 0.55, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
   }
 
   function draw() {
@@ -2161,14 +1458,15 @@
 
   function tick() {
     if (!running) return;
-
     direction = nextDirection;
     const head = { ...snake[0] };
+
     if (direction === 'up') head.y -= 1;
     if (direction === 'down') head.y += 1;
     if (direction === 'left') head.x -= 1;
     if (direction === 'right') head.x += 1;
 
+    // collision with border (aligned with canvas edge)
     if (head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows) {
       return gameOver();
     }
@@ -2179,12 +1477,12 @@
 
     snake.unshift(head);
 
-    if (head.x === food.x && head.y === food.y) {
+    // eat
+    if (food && head.x === food.x && head.y === food.y) {
       score++;
-      lastSpeedBoost = Date.now();
-      playBeep(880, 80, 'square', 0.04);
+      playBeep(880, 70, 'square', 0.04);
       updateScoreUI();
-      updateGrowthFromScore();
+      updateHealthAndGrowth();
       handleEatEvent();
       placeFood();
     } else {
@@ -2196,43 +1494,56 @@
 
   function handleEatEvent() {
     if (mode === 'growth') {
-      const idx = score % growthPhrases.length;
-      showSpeech(growthPhrases[idx], 1800);
-    } else if (mode === 'donut') {
-      const idx = score % donutPhrases.length;
-      showSpeech(donutPhrases[idx], 1700);
-    } else if (mode === 'countdown') {
-      showSpeech('Another year, another smart move. Keep going.', 1700);
-    } else if (mode === 'kids') {
-      const safeName = kidName || 'You';
-      const affirmations = [
-        `${safeName} is fun.`,
-        `${safeName} loves to learn.`,
-        `${safeName} is amazing!`,
-        `${safeName} is brave.`,
-        `${safeName} is creative.`,
-        `${safeName} can do hard things.`,
-        `${safeName} makes people smile.`
+      const phrases = [
+        'SEO win. One more keyword working for you.',
+        'New review landed. Trust dial just turned up.',
+        'Content click → lead captured.',
+        'Offer refined. Conversion up a bit.',
+        'Google Business Profile just pulled a call.',
+        'Follow-up email got a reply.'
       ];
-      showSpeech(affirmations[score % affirmations.length], 2000);
-      if (food && food.word) {
-        kidsWordIndex++;
+      const msg = phrases[score % phrases.length];
+      showSpeech(msg, 1400);
+    } else if (mode === 'donut') {
+      const phrases = [
+        'Donuts are fun. Profit is better.',
+        'Sprinkles = small experiments.',
+        'Reactive hustle is tasty but messy.',
+        'Sugar rush now, crash later?'
+      ];
+      showSpeech(phrases[score % phrases.length], 1400);
+    } else if (mode === 'countdown') {
+      showSpeech('Another “year” invested. Future you says thanks.', 1500);
+    } else if (mode === 'kids') {
+      const words = kidsWords.length ? kidsWords : kidsBaseWords;
+      const word = words[kidsWordIndex % words.length];
+      kidsLetterIndex++;
+      if (kidsLetterIndex >= word.length) {
+        showSpeech('You spelled ' + word + '! 🎉', 1500);
+        kidsWordIndex = (kidsWordIndex + 1) % words.length;
+        kidsLetterIndex = 0;
+      } else {
+        showSpeech('Nice! Keep spelling ' + word + '…', 1200);
       }
     } else if (mode === 'magic') {
-      const idx = score % magicPhrases.length;
-      showSpeech(magicPhrases[idx], 1900);
-    } else {
-      const idx = score % classicPhrases.length;
-      showSpeech(classicPhrases[idx], 1600);
+      const phrases = [
+        'Magic move. Algorithms just bent your way.',
+        'Right offer + right audience = “unfair” advantage.',
+        'Your systems did the work while you were sleeping.',
+        'That one felt like a referral + SEO + ads combo.'
+      ];
+      const msg = phrases[score % phrases.length];
+      showSpeech(msg, 1500);
+      magicPulse = 4;
     }
 
-    const newLevel = Math.floor(score / 5) + 1;
-    if (newLevel > level) {
-      level = newLevel;
-      showLevelBadge('Level ' + level);
+    // Level thresholds
+    if (score === 5 || score === 10 || score === 15 || score === 20 || score === 25) {
+      flashLevelUp();
+      playBeep(1320, 160, 'square', 0.06);
     }
 
-    if (score >= 20 && (mode !== 'countdown' || timeLeft > 0)) {
+    if (score >= 20) {
       showWinModal();
     }
   }
@@ -2240,12 +1551,13 @@
   function gameOver() {
     running = false;
     clearInterval(loopId);
-    playBeep(220, 200, 'square', 0.05);
+    stopCountdownTimer();
+    playBeep(220, 220, 'square', 0.04);
 
     if (mode === 'countdown' && timeLeft <= 0) {
-      showSpeech('Timer hit zero. Ready to play your “real life” game differently?', 2200);
+      showSpeech('Timer hit zero. Real life has no restart button.', 1900);
     } else {
-      showSpeech('Crash! The reset button exists for a reason in life too.', 1900);
+      showSpeech('Crash! The reset button exists for a reason.', 1800);
     }
 
     if (score >= 20) {
@@ -2255,35 +1567,26 @@
     }
   }
 
-  function computeSpeed() {
-    let base;
-    if (difficulty === 'easy') base = 180;
-    else if (difficulty === 'hard') base = 110;
-    else base = 140;
-
-    if (mode === 'growth') base -= 10;
-    if (mode === 'donut') base -= 15;
-    if (mode === 'countdown') base -= 20;
-    if (mode === 'kids') base += 20;
-    if (mode === 'magic') base -= 0;
-
-    return Math.max(70, base);
-  }
-
   function startLoop() {
     clearInterval(loopId);
-    baseSpeed = computeSpeed();
+    let baseSpeed = 150;
+    if (mode === 'growth') baseSpeed = 135;
+    if (mode === 'donut') baseSpeed = 120;
+    if (mode === 'countdown') baseSpeed = 120;
+    if (mode === 'kids') baseSpeed = 190;
+    if (mode === 'magic') baseSpeed = 125;
+
+    if (difficulty === 'easy') baseSpeed *= 1.25;
+    if (difficulty === 'hard') baseSpeed *= 0.8;
+
     loopId = setInterval(tick, baseSpeed);
   }
 
   function startGame() {
-    if (!running) {
-      running = true;
-      startLoop();
-      if (mode === 'countdown') {
-        startCountdown();
-      }
-    }
+    if (running) return;
+    running = true;
+    startLoop();
+    if (mode === 'countdown') startCountdownTimer();
   }
 
   function pauseGame() {
@@ -2291,16 +1594,43 @@
     clearInterval(loopId);
   }
 
-  function resetGame(resetScore = true) {
+  function resetGame(fullReset = true) {
     running = false;
     clearInterval(loopId);
-    stopCountdown();
-    if (resetScore) score = 0;
-    updateScoreUI();
-    updateGrowthFromScore();
-    level = 1;
-    resetState(false);
+    stopCountdownTimer();
+    if (fullReset) {
+      score = 0;
+      updateScoreUI();
+      updateHealthAndGrowth();
+    }
+    resetSnake();
+    placeFood();
     draw();
+  }
+
+  function startCountdownTimer() {
+    timeLeft = 60;
+    timerPill.style.display = '';
+    timerLabel.textContent = timeLeft + 's';
+    stopCountdownTimer();
+    countdownTimer = setInterval(() => {
+      if (!running) return;
+      timeLeft--;
+      if (timeLeft < 0) timeLeft = 0;
+      timerLabel.textContent = timeLeft + 's';
+      if (timeLeft <= 0) {
+        stopCountdownTimer();
+        gameOver();
+      }
+    }, 1000);
+  }
+
+  function stopCountdownTimer() {
+    timerPill.style.display = 'none';
+    if (countdownTimer) {
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+    }
   }
 
   function setDirection(newDir) {
@@ -2311,46 +1641,20 @@
     nextDirection = newDir;
   }
 
-  function startCountdown() {
-    timeLeft = 60;
-    timerPill.style.display = '';
-    timerLabel.textContent = timeLeft + 's';
-    stopCountdown();
-    countdownTimer = setInterval(() => {
-      if (!running) return;
-      timeLeft--;
-      timerLabel.textContent = timeLeft + 's';
-      if (timeLeft <= 0) {
-        timeLeft = 0;
-        gameOver();
-        stopCountdown();
-      }
-    }, 1000);
-  }
-
-  function stopCountdown() {
-    timerPill.style.display = 'none';
-    if (countdownTimer) {
-      clearInterval(countdownTimer);
-      countdownTimer = null;
-    }
-  }
-
   function setMode(newMode) {
     mode = newMode;
     modeLabel.textContent =
       mode === 'classic' ? 'Classic' :
-      mode === 'growth' ? 'Growth' :
+      mode === 'growth' ? 'Growth Mode' :
       mode === 'donut' ? 'Donut Attack' :
-      mode === 'countdown' ? 'End-of-Career' :
-      mode === 'kids' ? 'Kids' :
-      'Magic';
+      mode === 'countdown' ? 'End-of-career Timer' :
+      mode === 'kids' ? 'Kids ABC Mode' : 'Magic Mode';
 
     modeButtons.forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-mode') === newMode);
     });
 
-    stopCountdown();
+    stopCountdownTimer();
     if (mode === 'countdown') {
       timerPill.style.display = '';
       timerLabel.textContent = '60s';
@@ -2359,52 +1663,40 @@
     }
 
     if (mode === 'kids') {
-      const val = difficultySelect.value;
-      kidsModeLevel = val === 'easy' ? 'easy' : val === 'hard' ? 'hard' : 'medium';
-      showSpeech('Kids mode: big letters, candy & name-based affirmations.', 2200);
+      showSpeech('Kids mode: colorful letters, fun words, slower speed.', 1800);
     } else if (mode === 'donut') {
-      showSpeech('Warning: Donut Attack may cause cravings.', 2000);
+      showSpeech('Donut Attack: reactive chaos, tasty but crowded.', 1800);
     } else if (mode === 'growth') {
-      showSpeech('Growth mode: every icon is a marketing move.', 2100);
+      showSpeech('Growth Mode: every icon is a marketing move.', 2000);
+    } else if (mode === 'countdown') {
+      showSpeech('Timer stands in for your remaining “career years”.', 2100);
     } else if (mode === 'magic') {
-      showSpeech('Magic mode: sparkles, surprises and compounding momentum.', 2200);
+      showSpeech('Magic Mode: when systems + psychology click together.', 2100);
+      magicPulse = 4;
     }
 
     resetGame(false);
-    updateGrowthFromScore();
+    startLoop();
   }
 
-  function applySkinStyle() {
-    const padStyle = padStyleSelect.value;
-    dpadShell.classList.toggle('boombox', padStyle === 'boombox');
-
-    const padSizeVal = padSizeSelect.value;
-    if (padSizeVal === 'small') {
-      document.documentElement.style.setProperty('--dpad-size', '118px');
-    } else if (padSizeVal === 'xl') {
-      document.documentElement.style.setProperty('--dpad-size', '160px');
-    } else {
-      document.documentElement.style.setProperty('--dpad-size', '140px');
+  function setDifficulty(newDiff) {
+    difficulty = newDiff;
+    diffButtons.forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-diff') === newDiff);
+    });
+    if (running) {
+      startLoop();
     }
   }
 
-  function applyDeviceView() {
-    deviceMode = deviceSelect.value;
-    if (deviceMode === 'desktop') {
-      canvas.style.maxWidth = '460px';
-    } else if (deviceMode === 'tablet') {
-      canvas.style.maxWidth = '380px';
-    } else if (deviceMode === 'mobile') {
-      canvas.style.maxWidth = '320px';
-    } else {
-      canvas.style.maxWidth = '430px';
-    }
-  }
+  // Modals
+  const winBackdrop = document.getElementById('winBackdrop');
+  const loseBackdrop = document.getElementById('loseBackdrop');
+  const modalCloseBtns = document.querySelectorAll('[data-close]');
 
   function showWinModal() {
     winBackdrop.classList.add('visible');
   }
-
   function showLoseModal() {
     loseBackdrop.classList.add('visible');
   }
@@ -2412,9 +1704,8 @@
   modalCloseBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-close');
-      if (targetId) {
-        document.getElementById(targetId).classList.remove('visible');
-      }
+      const el = document.getElementById(targetId);
+      if (el) el.classList.remove('visible');
     });
   });
 
@@ -2424,43 +1715,83 @@
     });
   });
 
+  // Controller dock drag
+  let dragging = false;
+  let dragOffsetX = 0;
+  let dragOffsetY = 0;
+  let activePointerId = null;
+
+  function onDockPointerDown(e) {
+    dragging = true;
+    activePointerId = e.pointerId;
+    controllerDock.classList.add('dragging');
+    const rect = controllerDock.getBoundingClientRect();
+    dragOffsetX = e.clientX - rect.left;
+    dragOffsetY = e.clientY - rect.top;
+    controllerDock.setPointerCapture(e.pointerId);
+  }
+
+  function onDockPointerMove(e) {
+    if (!dragging || e.pointerId !== activePointerId) return;
+    const wrapperRect = screenWrapper.getBoundingClientRect();
+    const dockRect = controllerDock.getBoundingClientRect();
+
+    let newLeft = e.clientX - wrapperRect.left - dragOffsetX;
+    let newTop = e.clientY - wrapperRect.top - dragOffsetY;
+
+    const maxLeft = wrapperRect.width - dockRect.width;
+    const maxTop = wrapperRect.height - dockRect.height;
+
+    newLeft = Math.max(4, Math.min(maxLeft - 4, newLeft));
+    newTop = Math.max(wrapperRect.height * 0.4, Math.min(maxTop - 4, newTop));
+
+    controllerDock.style.left = newLeft + 'px';
+    controllerDock.style.top = newTop + 'px';
+    controllerDock.style.transform = ''; // cancel translateX once dragged
+  }
+
+  function onDockPointerUp(e) {
+    if (e.pointerId !== activePointerId) return;
+    dragging = false;
+    controllerDock.classList.remove('dragging');
+    try {
+      controllerDock.releasePointerCapture(e.pointerId);
+    } catch(e2) {}
+    activePointerId = null;
+  }
+
+  controllerDock.addEventListener('pointerdown', onDockPointerDown);
+  window.addEventListener('pointermove', onDockPointerMove);
+  window.addEventListener('pointerup', onDockPointerUp);
+  window.addEventListener('pointercancel', onDockPointerUp);
+
+  // Dock size
+  function setDockSize(size) {
+    dockSizeSmall.classList.toggle('active', size === 's');
+    dockSizeMedium.classList.toggle('active', size === 'm');
+    dockSizeLarge.classList.toggle('active', size === 'l');
+
+    if (size === 's') {
+      controllerDock.style.transform = 'translateX(-50%) scale(0.8)';
+    } else if (size === 'm') {
+      controllerDock.style.transform = 'translateX(-50%) scale(1)';
+    } else if (size === 'l') {
+      controllerDock.style.transform = 'translateX(-50%) scale(1.15)';
+    }
+  }
+
+  dockSizeSmall.addEventListener('click', () => setDockSize('s'));
+  dockSizeMedium.addEventListener('click', () => setDockSize('m'));
+  dockSizeLarge.addEventListener('click', () => setDockSize('l'));
+
+  // Events
   startBtn.addEventListener('click', startGame);
   pauseBtn.addEventListener('click', pauseGame);
   resetBtn.addEventListener('click', () => resetGame(true));
 
-  difficultySelect.addEventListener('change', () => {
-    difficulty = difficultySelect.value;
-    if (mode === 'kids') {
-      kidsModeLevel = difficulty === 'easy' ? 'easy' : difficulty === 'hard' ? 'hard' : 'medium';
-    }
-    if (running) startLoop();
-  });
-
-  deviceSelect.addEventListener('change', () => {
-    applyDeviceView();
-    draw();
-  });
-
-  padSizeSelect.addEventListener('change', () => {
-    applySkinStyle();
-  });
-
-  padStyleSelect.addEventListener('change', () => {
-    applySkinStyle();
-  });
-
-  soundSwitch.addEventListener('click', () => {
+  soundToggle.addEventListener('click', () => {
     soundOn = !soundOn;
-    soundSwitch.classList.toggle('on', soundOn);
-  });
-
-  applyKidName.addEventListener('click', () => {
-    kidName = (kidNameInput.value || '').trim();
-    if (kidName.length > 0) {
-      showSpeech(`${kidName} just became the main character.`, 1800);
-    } else {
-      showSpeech('Cleared name. We’ll just say “You” again.', 1500);
-    }
+    soundToggle.textContent = soundOn ? 'Sound: On' : 'Sound: Off';
   });
 
   modeButtons.forEach(btn => {
@@ -2469,17 +1800,17 @@
     });
   });
 
-  dpadButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const dir = btn.getAttribute('data-dir');
-      if (!dir) return;
-      setDirection(dir);
+  diffButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      setDifficulty(btn.getAttribute('data-diff'));
     });
   });
 
-  centerBoost.addEventListener('click', () => {
-    if (!running) return;
-    playBeep(1200, 90, 'sawtooth', 0.04);
+  dpadButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const dir = btn.getAttribute('data-dir');
+      setDirection(dir);
+    });
   });
 
   window.addEventListener('keydown', (e) => {
@@ -2488,123 +1819,37 @@
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') setDirection('left');
     if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') setDirection('right');
     if (e.code === 'Space') {
-      if (!running) startGame(); else pauseGame();
+      if (!running) startGame();
+      else pauseGame();
     }
   });
 
-  // DRAGGABLE DPAD (within console)
-  (function setupDpadDrag() {
-    let dragging = false;
-    let startX = 0;
-    let startY = 0;
-    let offsetX = 0;
-    let offsetY = 0;
-
-    function getBounds() {
-      const shellRect = consoleShell.getBoundingClientRect();
-      const dpadRect = dpadShell.getBoundingClientRect();
-      return { shellRect, dpadRect };
+  kidsNameApply.addEventListener('click', () => {
+    const raw = kidsNameInput.value.trim();
+    kidsName = raw;
+    kidsWords = [...kidsBaseWords];
+    if (kidsName) {
+      const safeName = kidsName.split(' ')[0];
+      kidsWords.unshift(
+        (safeName + ' IS FUN').toUpperCase(),
+        (safeName + ' LIKES TO LEARN').toUpperCase(),
+        (safeName + ' SMILES 😀').toUpperCase()
+      );
     }
-
-    function startDrag(clientX, clientY) {
-      dragging = true;
-      const { dpadRect } = getBounds();
-      startX = clientX;
-      startY = clientY;
-      const style = window.getComputedStyle(dpadShell);
-      const matrix = new DOMMatrixReadOnly(style.transform === 'none' ? undefined : style.transform);
-      offsetX = matrix.m41;
-      offsetY = matrix.m42;
-      dpadShell.style.cursor = 'grabbing';
+    kidsWordIndex = 0;
+    kidsLetterIndex = 0;
+    if (mode === 'kids') {
+      showSpeech('Awesome. We\'ll spell with ' + (kidsName || 'fun words') + '.', 1800);
     }
+  });
 
-    function doDrag(clientX, clientY) {
-      if (!dragging) return;
-      const dx = clientX - startX;
-      const dy = clientY - startY;
-      let newX = offsetX + dx;
-      let newY = offsetY + dy;
-
-      const { shellRect, dpadRect } = getBounds();
-      const maxX = (shellRect.width - dpadRect.width) / 2;
-      const minX = -maxX;
-      const maxY = -8;
-      const minY = -((shellRect.height / 2) - dpadRect.height / 2);
-
-      newX = Math.max(minX, Math.min(maxX, newX));
-      newY = Math.max(minY, Math.min(maxY, newY));
-
-      dpadShell.style.transform = `translate(${newX}px, ${newY}px)`;
-    }
-
-    function endDrag() {
-      dragging = false;
-      dpadShell.style.cursor = 'grab';
-    }
-
-    dpadShell.addEventListener('mousedown', (e) => {
-      e.preventDefault();
-      startDrag(e.clientX, e.clientY);
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (!dragging) return;
-      e.preventDefault();
-      doDrag(e.clientX, e.clientY);
-    });
-
-    window.addEventListener('mouseup', () => {
-      endDrag();
-    });
-
-    dpadShell.addEventListener('touchstart', (e) => {
-      const touch = e.touches[0];
-      e.preventDefault();
-      startDrag(touch.clientX, touch.clientY);
-    }, { passive: false });
-
-    window.addEventListener('touchmove', (e) => {
-      if (!dragging) return;
-      const touch = e.touches[0];
-      e.preventDefault();
-      doDrag(touch.clientX, touch.clientY);
-    }, { passive: false });
-
-    window.addEventListener('touchend', () => {
-      endDrag();
-    });
-  })();
-
-  // Initial setup
-  resetState(true);
+  // Init
+  resetSnake();
+  placeFood();
+  updateScoreUI();
+  updateHealthAndGrowth();
   draw();
-  updateGrowthFromScore();
-  applySkinStyle();
-  applyDeviceView();
-
-  // Scroll animations
-  const animTargets = document.querySelectorAll('.js-animate');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    animTargets.forEach(el => observer.observe(el));
-  } else {
-    animTargets.forEach(el => el.classList.add('visible'));
-  }
-
-  const scrollPsychologyBtn = document.getElementById('scrollPsychology');
-  if (scrollPsychologyBtn) {
-    scrollPsychologyBtn.addEventListener('click', () => {
-      const section = document.getElementById('psychology');
-      if (section) section.scrollIntoView({ behavior: 'smooth' });
-    });
-  }
+  setDockSize('m');
 })();
 </script>
 </body>
